@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Referências e limites: guia didático do cadastro de Pessoa em .NET."
+    />
+    <title>Referências e limites · Laboratório Pessoa</title>
+    <script src="assets/tema.js"></script>
+    <link rel="stylesheet" href="assets/documentacao.css" />
+    <link rel="stylesheet" href="assets/simulador.css" />
+    <link rel="stylesheet" href="assets/tema.css" />
+    <script src="assets/codigo.js" defer></script>
+    <script src="assets/documentacao.js" defer></script>
+  </head>
+  <body class="document-page">
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <aside class="sidebar" aria-label="Navegação do guia">
+      <a class="brand" href="index.html"
+        ><span class="brand-icon" aria-hidden="true">p<span>.</span></span
+        ><span
+          >Laboratório Pessoa<small>CÓDIGO ABERTO, IDEIAS CLARAS</small></span
+        ></a
+      >
+      <p class="nav-caption">GUIA DE ESTUDO</p>
+      <nav>
+        <a href="index.html"><span>01</span> Visão geral</a>
+        <a href="simulador.html"
+          ><span>02</span> Explore a requisição
+          <i class="live-dot" aria-hidden="true"></i
+        ></a>
+        <a href="arquitetura.html"><span>03</span> Clean Architecture</a>
+        <a href="dominio.html"><span>04</span> Domínio e DDD</a>
+        <a href="value-objects.html"><span>05</span> Nome e Email</a>
+        <a href="mediator.html"><span>06</span> UseCases e Mediator</a>
+        <a href="dependencias.html"><span>07</span> Injeção e inversão</a>
+        <a href="contratos.html"><span>08</span> Request, DTO, Response</a>
+        <a href="persistencia.html"><span>09</span> Banco e eventos</a>
+        <a href="pratica.html"><span>10</span> Execute e depure</a>
+        <a class="active" aria-current="page" href="referencias.html"
+          ><span>11</span> Referências e limites</a
+        >
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot" aria-hidden="true"></span> Funciona offline
+        <p>HTML, CSS e JavaScript.<br />O código do projeto é o exemplo.</p>
+      </div>
+      <a class="back-link" href="../README.md">↗ README da solução</a>
+    </aside>
+    <main id="conteudo">
+      <header class="topbar">
+        <span>LABORATÓRIO PESSOA / REFERÊNCIAS E LIMITES</span>
+        <div class="topbar-actions">
+          <a href="simulador.html">Abrir simulador ↗</a
+          ><button
+            class="theme-toggle"
+            id="alternar-tema"
+            type="button"
+            aria-label="Ativar tema noturno"
+          >
+            <span data-tema-icone aria-hidden="true">☾</span
+            ><span data-tema-texto>Noturno</span>
+          </button>
+        </div>
+      </header>
+      <section id="referencias" class="chapter" aria-labelledby="ref-titulo">
+        <span class="section-number">11 / UM PADRÃO CONSCIENTE</span>
+        <h1 id="ref-titulo">O que levar para o próximo projeto.</h1>
+        <div class="two-columns">
+          <article class="card">
+            <span class="card-label">PRESERVAR</span>
+            <h3>Responsabilidades explícitas</h3>
+            <p>
+              Domínio com regras e comportamentos. Casos de uso orquestrando.
+              Infra implementando mecanismos. API com contratos de entrada e
+              saída. Referências entre camadas apontando para o núcleo.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-label">REAVALIAR COM O CONTEXTO</span>
+            <h3>Ferramentas e abstrações</h3>
+            <p>
+              Mediator, quantidade de projetos, novas interfaces,
+              Specifications, serviços de domínio e eventos devem resolver
+              necessidades reais. Um CRUD não precisa reproduzir todos os
+              mecanismos de um sistema bancário.
+            </p>
+          </article>
+        </div>
+        <p>
+          O ChassiMicroservices, em <code>C:\repo\ChassiMicroservices</code>,
+          orientou a organização por agregado e a separação das configurações.
+          Este laboratório mantém um recorte menor: Nome e Email são records
+          próprios; o Core não usa pacotes externos; as configurações de EF
+          permanecem no DbContext; os eventos ainda não são despachados.
+        </p>
+        <ul class="reference-list">
+          <li>
+            <a
+              href="https://github.com/ardalis/CleanArchitecture"
+              target="_blank"
+              rel="noopener"
+              >Ardalis · Clean Architecture</a
+            ><span
+              >Estrutura do template e responsabilidades dos projetos.</span
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com/ardalis/CleanArchitecture/discussions/716"
+              target="_blank"
+              rel="noopener"
+              >Ardalis · objetos do domínio no DbContext</a
+            ><span
+              >Discussão sobre persistir o modelo de domínio diretamente.</span
+            >
+          </li>
+          <li>
+            <a
+              href="https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview"
+              target="_blank"
+              rel="noopener"
+              >Microsoft · injeção de dependência</a
+            ><span>Construtores, registros, container e tempos de vida.</span>
+          </li>
+          <li>
+            <a
+              href="https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles"
+              target="_blank"
+              rel="noopener"
+              >Microsoft · princípios de arquitetura</a
+            ><span
+              >Responsabilidades, encapsulamento e inversão de
+              dependência.</span
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com/martinothamar/Mediator"
+              target="_blank"
+              rel="noopener"
+              >Mediator · documentação da biblioteca</a
+            ><span>Mensagens, handlers, geração de código e configuração.</span>
+          </li>
+          <li>
+            <a
+              href="https://learn.microsoft.com/en-us/ef/core/modeling/value-conversions"
+              target="_blank"
+              rel="noopener"
+              >EF Core · conversores de valores</a
+            ><span>Representação de propriedades na aplicação e no banco.</span>
+          </li>
+          <li>
+            <a
+              href="https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/implement-value-objects"
+              target="_blank"
+              rel="noopener"
+              >Microsoft · Value Objects</a
+            ><span
+              >Imutabilidade e igualdade por valor no modelo de domínio.</span
+            >
+          </li>
+          <li>
+            <a
+              href="https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying"
+              target="_blank"
+              rel="noopener"
+              >EF Core · aplicação de migrações</a
+            ><span
+              >Atualização do schema e aplicação em tempo de execução.</span
+            >
+          </li>
+        </ul>
+        <details>
+          <summary>Como manter os trechos deste guia atualizados?</summary>
+          <p>
+            Execute <code>./scripts/atualizar-documentacao.ps1</code> na raiz. O
+            script copia os arquivos C# das quatro camadas para
+            <code>docs/assets/codigo.js</code>. Assim o guia abre diretamente
+            por arquivo, sem precisar buscar fontes por HTTP. Quando o
+            comportamento mudar, revise também as explicações e os cenários em
+            <code>fluxos.js</code>.
+          </p>
+          <p id="snapshot-info"></p>
+        </details>
+        <div class="callout">
+          <strong>Limites do laboratório</strong>
+          <p>
+            Não há autenticação, autorização, paginação, controle de
+            concorrência, fila de mensagens ou despacho de eventos de domínio. A
+            simulação é um roteiro de estudo, não um depurador conectado à
+            aplicação. Erros JSON exibidos são exemplos resumidos; campos
+            adicionais de Problem Details podem variar.
+          </p>
+        </div>
+      </section>
+      <nav class="chapter-pager" aria-label="Navegação entre capítulos">
+        <a href="pratica.html"
+          ><small>← ANTERIOR</small><strong>Execute e depure</strong></a
+        >
+      </nav>
+      <footer>
+        <span class="brand-mini">p.</span>
+        <p>
+          Laboratório Pessoa <span>·</span> Aprender o porquê. Acompanhar o
+          como.
+        </p>
+        <a href="index.html">Voltar ao início ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>

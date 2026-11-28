@@ -1,0 +1,295 @@
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 11px;
+  letter-spacing: 0;
+}
+.theme-toggle:hover {
+  border-color: var(--teal);
+}
+.theme-toggle [data-tema-icone] {
+  font-size: 17px;
+  line-height: 1;
+}
+@media (max-width: 820px) {
+  .topbar {
+    height: auto;
+    min-height: 70px;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-block: 14px;
+  }
+  .topbar-actions {
+    gap: 12px;
+    margin-left: auto;
+  }
+}
+@media print {
+  .theme-toggle {
+    display: none;
+  }
+}
+
+/* O tema escuro só afeta a tela; a impressão continua com o tema diurno. */
+@media screen {
+  :root[data-tema="escuro"] {
+    color-scheme: dark;
+    --paper: #101b22;
+    --surface: #172832;
+    --ink: #e3edf0;
+    --muted: #a7bac3;
+    --line: #354b55;
+    --teal: #7bd8bc;
+    --teal-soft: #203d35;
+    --api: #88c9f1;
+    --api-soft: #223d4e;
+    --usecases: #c9acef;
+    --usecases-soft: #37304c;
+    --core: #7bd8bc;
+    --core-soft: #203d35;
+    --infra: #ebba82;
+    --infra-soft: #443626;
+    --danger: #f09595;
+    --code: #0b171e;
+  }
+  :root[data-tema="claro"] {
+    color-scheme: light;
+  }
+  :root[data-tema="escuro"]
+    :is(
+      .sidebar,
+      .overview-grid,
+      .simulator-card,
+      select,
+      .io-grid > div,
+      .card,
+      .segmented,
+      .architecture-diagram,
+      .layer-buttons button,
+      .layer-explanation,
+      .aggregate-root,
+      .domain-children > div,
+      .value-journey > div,
+      .table-wrap,
+      .mediator-example,
+      .lifetime-card,
+      .instance-pair > div,
+      .event-flow > div,
+      .debug-recipe,
+      kbd,
+      .chapter-link,
+      .icon-control,
+      .execution-figure figcaption,
+      .transition-caption,
+      .execution-figure .diagram-caption,
+      .code-debug-panel,
+      .current-step-card,
+      .connection-history li,
+      .step-index
+    ) {
+    background: var(--surface);
+    border-color: var(--line);
+  }
+  :root[data-tema="escuro"]
+    :is(
+      .operation-tabs,
+      .step-list-panel,
+      .reason,
+      .inline-code,
+      .scope-grid > div,
+      .layer-track,
+      .execution-figure,
+      .trace-panel,
+      .code-debug-note,
+      .event-flow .event-limit,
+      .execution-timeline button
+    ) {
+    background: #14252b;
+    border-color: var(--line);
+  }
+  :root[data-tema="escuro"]
+    :is(
+      .sidebar nav a,
+      .card p,
+      .chapter > p:not(.section-intro),
+      .step-detail > p,
+      .reason,
+      .io-grid pre,
+      .reading-list,
+      .layer-explanation p,
+      details p,
+      .domain-children span,
+      .value-journey span,
+      .event-flow > div > span:last-child,
+      .node-sub,
+      .node-component,
+      td,
+      .diagram-caption,
+      .inline-code,
+      .connection-history li
+    ) {
+    color: var(--muted);
+  }
+  :root[data-tema="escuro"] :is(td:first-child, .reason strong) {
+    color: var(--ink);
+  }
+  :root[data-tema="escuro"] .sidebar nav a:is(:hover, .active) {
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+  :root[data-tema="escuro"] .brand-icon {
+    background: #226754;
+  }
+  :root[data-tema="escuro"] .primary {
+    background: var(--teal);
+    color: #102c23;
+  }
+  :root[data-tema="escuro"] .primary:hover {
+    background: #9ce9ce;
+  }
+  :root[data-tema="escuro"] .secondary {
+    border-color: #526a73;
+  }
+  :root[data-tema="escuro"] .secondary:hover {
+    background: #243943;
+  }
+  :root[data-tema="escuro"]
+    :is(
+      .operation-tabs button[aria-pressed="true"],
+      .execution-timeline button[aria-current="step"]
+    ) {
+    background: var(--teal-soft);
+    border-color: #648b7c;
+    color: var(--teal);
+  }
+  :root[data-tema="escuro"] .operation-tabs button:hover {
+    background: #20343c;
+  }
+  :root[data-tema="escuro"] .callout {
+    background: var(--teal-soft);
+  }
+  :root[data-tema="escuro"] .callout p {
+    color: #badccd;
+  }
+  :root[data-tema="escuro"] .callout.warning {
+    background: #3b3120;
+    border-color: #cca164;
+  }
+  :root[data-tema="escuro"] .callout.warning p {
+    color: #e5c89e;
+  }
+  :root[data-tema="escuro"] .badge.neutral {
+    background: #2a3d40;
+    color: #bfcec8;
+  }
+  :root[data-tema="escuro"] .badge.mediator {
+    background: #342c43;
+    color: #c9acef;
+  }
+  :root[data-tema="escuro"] .badge.sqlite {
+    background: #243d47;
+    color: #9bd1e0;
+  }
+  :root[data-tema="escuro"] .layer-buttons button[aria-pressed="true"] {
+    background: var(--teal-soft);
+    color: var(--teal);
+    border-color: #658b7c;
+  }
+  :root[data-tema="escuro"] .domain-map {
+    background: #142c27;
+    border-color: #577b68;
+  }
+  :root[data-tema="escuro"] .value-journey code {
+    color: #b6e4d1;
+  }
+  :root[data-tema="escuro"] th {
+    background: #203430;
+    color: #c2d9cd;
+  }
+  :root[data-tema="escuro"] .instance-pair strong {
+    color: var(--teal);
+  }
+  :root[data-tema="escuro"] .chapter-link:hover {
+    background: var(--teal-soft);
+  }
+  :root[data-tema="escuro"]
+    .architecture-diagram
+    svg
+    :is(.svg-sub, .svg-caption) {
+    fill: var(--muted);
+  }
+  :root[data-tema="escuro"] .svg-api rect {
+    stroke: #4e7c98;
+  }
+  :root[data-tema="escuro"] .svg-usecase rect {
+    stroke: #8770a4;
+  }
+  :root[data-tema="escuro"] .svg-core rect {
+    stroke: #548570;
+  }
+  :root[data-tema="escuro"] .svg-infra rect {
+    stroke: #8e734c;
+  }
+  :root[data-tema="escuro"] .playback-toolbar {
+    background: #172832f5;
+  }
+  :root[data-tema="escuro"] .execution-progress {
+    background: #1c322d;
+  }
+  :root[data-tema="escuro"] .execution-status[data-estado="pausado"] {
+    color: #ebc684;
+  }
+  :root[data-tema="escuro"] .execution-status[data-estado="concluido"] {
+    color: var(--teal);
+  }
+  :root[data-tema="escuro"] .execution-board {
+    background-image: radial-gradient(#3b5148 0.7px, transparent 0.7px);
+  }
+  :root[data-tema="escuro"] .base-wire {
+    stroke: #58726c;
+  }
+  :root[data-tema="escuro"] .component-node:not(.is-active) {
+    background: var(--surface);
+    border-color: var(--line);
+  }
+  :root[data-tema="escuro"] .node-mediator {
+    --node-color: #c6ace9;
+    --node-tint: #37304c;
+  }
+  :root[data-tema="escuro"] .node-sqlite {
+    --node-color: #9bd1e0;
+    --node-tint: #243d47;
+  }
+  :root[data-tema="escuro"] .node-count {
+    background: #283e46;
+    color: #c3d3da;
+  }
+  :root[data-tema="escuro"] .node-indicator {
+    background: #6a8580;
+  }
+  :root[data-tema="escuro"] .component-node.is-active .node-indicator {
+    background: var(--node-color);
+  }
+  :root[data-tema="escuro"] .connection-history li:last-child {
+    color: var(--teal);
+    border-color: #638978;
+  }
+  :root[data-tema="escuro"] .execution-wires.is-error {
+    color: var(--danger);
+  }
+}

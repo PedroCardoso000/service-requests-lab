@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Simulador de requisições: guia didático do cadastro de Pessoa em .NET."
+    />
+    <title>Simulador de requisições · Laboratório Pessoa</title>
+    <script src="assets/tema.js"></script>
+    <link rel="stylesheet" href="assets/documentacao.css" />
+    <link rel="stylesheet" href="assets/simulador.css" />
+    <link rel="stylesheet" href="assets/tema.css" />
+    <script src="assets/codigo.js" defer></script>
+    <script src="assets/fluxos.js" defer></script>
+    <script src="assets/diagrama.js" defer></script>
+    <script src="assets/simulador.js" defer></script>
+  </head>
+  <body class="document-page simulation-page">
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <aside class="sidebar" aria-label="Navegação do guia">
+      <a class="brand" href="index.html"
+        ><span class="brand-icon" aria-hidden="true">p<span>.</span></span
+        ><span
+          >Laboratório Pessoa<small>CÓDIGO ABERTO, IDEIAS CLARAS</small></span
+        ></a
+      >
+      <p class="nav-caption">GUIA DE ESTUDO</p>
+      <nav>
+        <a href="index.html"><span>01</span> Visão geral</a>
+        <a class="active" aria-current="page" href="simulador.html"
+          ><span>02</span> Explore a requisição
+          <i class="live-dot" aria-hidden="true"></i
+        ></a>
+        <a href="arquitetura.html"><span>03</span> Clean Architecture</a>
+        <a href="dominio.html"><span>04</span> Domínio e DDD</a>
+        <a href="value-objects.html"><span>05</span> Nome e Email</a>
+        <a href="mediator.html"><span>06</span> UseCases e Mediator</a>
+        <a href="dependencias.html"><span>07</span> Injeção e inversão</a>
+        <a href="contratos.html"><span>08</span> Request, DTO, Response</a>
+        <a href="persistencia.html"><span>09</span> Banco e eventos</a>
+        <a href="pratica.html"><span>10</span> Execute e depure</a>
+        <a href="referencias.html"><span>11</span> Referências e limites</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot" aria-hidden="true"></span> Funciona offline
+        <p>HTML, CSS e JavaScript.<br />O código do projeto é o exemplo.</p>
+      </div>
+      <a class="back-link" href="../README.md">↗ README da solução</a>
+    </aside>
+    <main id="conteudo">
+      <header class="topbar">
+        <span>LABORATÓRIO PESSOA / SIMULADOR DE REQUISIÇÕES</span>
+        <div class="topbar-actions">
+          <a href="simulador.html">Abrir simulador ↗</a
+          ><button
+            class="theme-toggle"
+            id="alternar-tema"
+            type="button"
+            aria-label="Ativar tema noturno"
+          >
+            <span data-tema-icone aria-hidden="true">☾</span
+            ><span data-tema-texto>Noturno</span>
+          </button>
+        </div>
+      </header>
+      <section
+        id="simulador"
+        class="chapter simulator-section"
+        aria-labelledby="simulador-titulo"
+      >
+        <div class="section-heading">
+          <div>
+            <span class="section-number">02 / A EXECUÇÃO GANHA MOVIMENTO</span>
+            <h1 id="simulador-titulo">Veja a requisição acontecer.</h1>
+          </div>
+          <span class="badge neutral">SIMULAÇÃO DIDÁTICA</span>
+        </div>
+        <p class="section-intro">
+          Escolha uma operação, inicie a execução e acompanhe a requisição entre
+          os componentes. Abra o código para inspecionar a mesma etapa como em
+          uma sessão de debug.
+        </p>
+        <noscript
+          ><div class="callout warning">
+            Ative o JavaScript para usar o simulador. As demais páginas do guia
+            continuam disponíveis para leitura.
+          </div></noscript
+        >
+        <div id="erro-simulador" class="callout warning" hidden></div>
+        <div class="simulator-card" id="simulador-card">
+          <div
+            class="operation-tabs"
+            role="group"
+            aria-label="Escolha a operação"
+          >
+            <button type="button" data-operacao="criar" aria-pressed="false">
+              <span class="verb post">POST</span> Criar
+            </button>
+            <button type="button" data-operacao="listar" aria-pressed="true">
+              <span class="verb get">GET</span> Listar
+            </button>
+            <button type="button" data-operacao="buscar" aria-pressed="false">
+              <span class="verb get">GET</span> Buscar por ID
+            </button>
+            <button type="button" data-operacao="alterar" aria-pressed="false">
+              <span class="verb put">PUT</span> Alterar
+            </button>
+            <button type="button" data-operacao="remover" aria-pressed="false">
+              <span class="verb delete">DELETE</span> Remover
+            </button>
+          </div>
+          <div class="scenario-bar">
+            <div>
+              <label for="cenario">Cenário</label
+              ><select id="cenario"></select>
+            </div>
+            <div class="route-display">
+              <span id="http-metodo" class="verb get">GET</span
+              ><code id="http-rota">/pessoas</code>
+            </div>
+            <button class="text-button" id="copiar-request" type="button">
+              Copiar exemplo HTTP
+            </button>
+          </div>
+          <p class="simulation-note">
+            Simulação local, com dados fixos: não executa C# nem acessa a API ou
+            o banco. Cada etapa de EF/SQLite é uma decomposição didática da
+            chamada real. O SQL é ilustrativo.
+          </p>
+          <div
+            class="playback-toolbar"
+            role="group"
+            aria-label="Controles da execução"
+          >
+            <div class="transport-controls">
+              <button
+                id="reproduzir"
+                class="button primary small"
+                type="button"
+              >
+                ▶ Iniciar</button
+              ><button
+                id="pausar"
+                class="button secondary small"
+                type="button"
+                disabled
+              >
+                Ⅱ Pausar</button
+              ><button
+                id="reiniciar"
+                class="icon-control"
+                type="button"
+                aria-label="Reiniciar execução"
+              >
+                ↺
+              </button>
+            </div>
+            <div class="manual-controls">
+              <button
+                id="anterior"
+                class="icon-control"
+                type="button"
+                aria-label="Voltar uma etapa"
+              >
+                ←</button
+              ><span id="controle-etapa" class="control-step">1 de 9</span
+              ><button
+                id="proximo"
+                class="icon-control"
+                type="button"
+                aria-label="Avançar uma etapa"
+              >
+                →
+              </button>
+            </div>
+            <label class="speed-control" for="velocidade"
+              >Velocidade<select id="velocidade">
+                <option value="0.5">0,5× · leitura lenta</option>
+                <option value="1" selected>1× · normal</option>
+                <option value="2">2× · rápida</option>
+                <option value="4">4× · revisão</option>
+              </select></label
+            >
+            <label class="code-switch"
+              ><input
+                id="mostrar-codigo"
+                type="checkbox"
+                aria-controls="painel-codigo"
+              /><span>Ver código da etapa</span></label
+            >
+          </div>
+          <div class="execution-progress">
+            <span id="estado-execucao" class="execution-status" role="status"
+              >Pronto para iniciar</span
+            >
+            <div
+              id="progresso"
+              class="progress"
+              role="progressbar"
+              aria-label="Progresso do cenário"
+              aria-valuemin="1"
+              aria-valuemax="9"
+              aria-valuenow="1"
+            >
+              <span></span>
+            </div>
+            <span id="etapa-contador"></span>
+          </div>
+          <div class="execution-workspace">
+            <figure class="execution-figure">
+              <figcaption>
+                <span class="panel-caption">COMPONENTES DA APLICAÇÃO</span
+                ><span class="diagram-legend"
+                  ><i aria-hidden="true"></i> requisição / resultado em
+                  movimento</span
+                >
+              </figcaption>
+              <div
+                class="execution-board"
+                id="execution-board"
+                role="group"
+                aria-label="Diagrama animado dos componentes da aplicação"
+              >
+                <svg
+                  id="execution-wires"
+                  class="execution-wires"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <marker
+                      id="seta-fluxo"
+                      markerWidth="7"
+                      markerHeight="7"
+                      refX="6"
+                      refY="3.5"
+                      orient="auto"
+                    >
+                      <path d="M0 0 L7 3.5 L0 7 Z" fill="currentColor" />
+                    </marker>
+                  </defs>
+                  <g id="conexoes"></g>
+                  <path id="conexao-ativa" class="active-wire" />
+                  <g id="pacote" hidden>
+                    <circle class="packet-halo" r="15" />
+                    <circle class="packet-dot" r="7" />
+                    <circle r="2.5" fill="white" />
+                  </g>
+                </svg>
+                <button
+                  class="component-node node-cliente"
+                  data-no="cliente"
+                  type="button"
+                  aria-label="Inspecionar Cliente"
+                >
+                  <span class="node-eyebrow">HTTP</span
+                  ><strong>Cliente</strong>
+                  <span class="node-component" id="componente-cliente"
+                    >Swagger ou cliente HTTP</span
+                  ><span class="node-sub">Requisição e resposta</span>
+                  <span class="node-count" aria-label="Etapas neste componente"
+                    >0</span
+                  ><span
+                    class="node-indicator"
+                    aria-hidden="true"
+                  ></span></button
+                ><button
+                  class="component-node node-api"
+                  data-no="api"
+                  type="button"
+                  aria-label="Inspecionar API"
+                >
+                  <span class="node-eyebrow">CAMADA 01</span
+                  ><strong>API</strong>
+                  <span class="node-component" id="componente-api"
+                    >Endpoint e handler HTTP</span
+                  ><span class="node-sub">Request → Response</span>
+                  <span class="node-count" aria-label="Etapas neste componente"
+                    >0</span
+                  ><span
+                    class="node-indicator"
+                    aria-hidden="true"
+                  ></span></button
+                ><button
+                  class="component-node node-mediator"
+                  data-no="mediator"
+                  type="button"
+                  aria-label="Inspecionar Mediator"
+                >
+                  <span class="node-eyebrow">ENCAMINHAMENTO</span
+                  ><strong>Mediator</strong>
+                  <span class="node-component" id="componente-mediator"
+                    >Command / Query</span
+                  ><span class="node-sub">Seleção do handler</span>
+                  <span class="node-count" aria-label="Etapas neste componente"
+                    >0</span
+                  ><span
+                    class="node-indicator"
+                    aria-hidden="true"
+                  ></span></button
+                ><button
+                  class="component-node node-usecases"
+                  data-no="usecases"
+                  type="button"
+                  aria-label="Inspecionar UseCases"
+                >
+                  <span class="node-eyebrow">CAMADA 02</span
+                  ><strong>UseCases</strong>
+                  <span class="node-component" id="componente-usecases"
+                    >Handler do caso de uso</span
+                  ><span class="node-sub">Orquestração</span>
+                  <span class="node-count" aria-label="Etapas neste componente"
+                    >0</span
+                  ><span
+                    class="node-indicator"
+                    aria-hidden="true"
+                  ></span></button
+                ><button
+                  class="component-node node-core"
+                  data-no="core"
+                  type="button"
+                  aria-label="Inspecionar Core"
+                >
+                  <span class="node-eyebrow">CAMADA 03</span
+                  ><strong>Core</strong>
+                  <span class="node-component" id="componente-core"
+                    >Pessoa · Nome · Email</span
+                  ><span class="node-sub">Regras e comportamentos</span>
+                  <span class="node-count" aria-label="Etapas neste componente"
+                    >0</span
+                  ><span
+                    class="node-indicator"
+                    aria-hidden="true"
+                  ></span></button
+                ><button
+                  class="component-node node-infra"
+                  data-no="infra"
+                  type="button"
+                  aria-label="Inspecionar Infrastructure"
+                >
+                  <span class="node-eyebrow">CAMADA 04</span
+                  ><strong>Infrastructure</strong>
+                  <span class="node-component" id="componente-infra"
+                    >PessoaRepositorio</span
+                  ><span class="node-sub">PessoasDbContext / EF Core</span>
+                  <span class="node-count" aria-label="Etapas neste componente"
+                    >0</span
+                  ><span
+                    class="node-indicator"
+                    aria-hidden="true"
+                  ></span></button
+                ><button
+                  class="component-node node-sqlite"
+                  data-no="sqlite"
+                  type="button"
+                  aria-label="Inspecionar SQLite"
+                >
+                  <span class="node-eyebrow">PERSISTÊNCIA</span
+                  ><strong>SQLite</strong>
+                  <span class="node-component" id="componente-sqlite"
+                    >Tabela Pessoas</span
+                  ><span class="node-sub">Leitura e gravação</span>
+                  <span class="node-count" aria-label="Etapas neste componente"
+                    >0</span
+                  ><span class="node-indicator" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="transition-caption">
+                <span class="status-dot" aria-hidden="true"></span
+                ><span id="transicao"
+                  >Pronto. A requisição começa no cliente HTTP.</span
+                >
+              </div>
+              <p class="diagram-caption">
+                Setas mostram chamadas e retornos em execução, não referências
+                entre projetos. Clique em um componente para percorrer o caminho
+                até sua próxima etapa. Os números indicam etapas do cenário
+                naquele componente. Componentes apagados não participam deste
+                cenário.
+              </p>
+            </figure>
+            <section
+              id="painel-codigo"
+              class="code-debug-panel"
+              aria-label="Código sincronizado com a animação"
+              hidden
+            >
+              <div class="debug-panel-heading">
+                <span class="debug-dot" aria-hidden="true"></span
+                ><strong>Debug guiado</strong
+                ><span>mesma etapa do diagrama</span>
+              </div>
+              <div class="source-panel">
+                <div class="source-top">
+                  <span>CÓDIGO DO PROJETO</span
+                  ><a
+                    id="codigo-link"
+                    href="../src/ServiceRequests.Api/Program.cs"
+                    target="_blank"
+                    rel="noopener"
+                    >Abrir arquivo ↗</a
+                  >
+                </div>
+                <code id="codigo-caminho" class="source-path"></code>
+                <pre
+                  class="source-code"
+                  tabindex="0"
+                  aria-label="Trecho de código com números de linha"
+                ><code id="etapa-codigo"></code></pre>
+              </div>
+              <div class="debug-note">
+                <span class="debug-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>No depurador</strong>
+                  <p id="etapa-breakpoint"></p>
+                  <p id="etapa-observar" class="muted"></p>
+                </div>
+              </div>
+              <p class="code-debug-note">
+                Durante uma conexão, o código permanece na última etapa
+                inspecionada. Ao chegar à próxima etapa, arquivo e destaque
+                avançam juntos. As linhas são da cópia das fontes incluída no
+                guia.
+              </p>
+            </section>
+          </div>
+          <div class="current-step-card">
+            <div class="step-heading">
+              <span id="etapa-camada" class="badge">API</span
+              ><span class="panel-caption" id="passo-acao">ETAPA ATUAL</span>
+            </div>
+            <h2 id="etapa-titulo"></h2>
+            <p id="etapa-explicacao"></p>
+            <div class="reason">
+              <strong>Por que aqui?</strong><span id="etapa-motivo"></span>
+            </div>
+            <div class="io-grid">
+              <div>
+                <span class="panel-caption">ENTRADA NESTA ETAPA</span>
+                <pre id="etapa-entrada"></pre>
+              </div>
+              <div>
+                <span class="panel-caption">SAÍDA NESTA ETAPA</span>
+                <pre id="etapa-saida"></pre>
+              </div>
+            </div>
+          </div>
+          <details class="timeline-details" open>
+            <summary>
+              Linha do tempo · selecione uma etapa para inspecionar
+            </summary>
+            <ol
+              id="lista-etapas"
+              class="execution-timeline"
+              aria-label="Etapas da execução"
+            ></ol>
+          </details>
+          <div class="trace-panel">
+            <span class="panel-caption"
+              >CONEXÕES PERCORRIDAS NESTA EXECUÇÃO</span
+            >
+            <ol id="historico-conexoes" class="connection-history">
+              <li>Aguardando início.</li>
+            </ol>
+          </div>
+        </div>
+        <p
+          id="simulador-status"
+          class="sr-only"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <div class="callout">
+          <strong>O caminho depende da operação.</strong>
+          <p>
+            Na alteração, primeiro buscamos no banco, depois mudamos o estado no
+            Core e persistimos. Na leitura, o EF chama as fábricas do domínio
+            para reconstruir os valores. A remoção é física: não existem
+            Pessoa.Remover ou evento de remoção neste projeto.
+          </p>
+        </div>
+        <div class="callout">
+          <strong>Controle seu ritmo.</strong>
+          <p>
+            Iniciar percorre as etapas automaticamente. Pausar congela inclusive
+            o pacote entre componentes. As setas permitem avançar ou voltar
+            manualmente. Reiniciar limpa o percurso. A seleção de outra operação
+            ou cenário também reinicia a simulação. Com redução de movimento
+            habilitada no sistema, as conexões são destacadas sem deslocamento
+            animado.
+          </p>
+        </div>
+      </section>
+      <nav class="chapter-pager" aria-label="Navegação entre capítulos">
+        <a href="index.html"
+          ><small>← ANTERIOR</small><strong>Visão geral</strong></a
+        ><a class="next-chapter" href="arquitetura.html"
+          ><small>PRÓXIMO →</small><strong>Clean Architecture</strong></a
+        >
+      </nav>
+      <footer>
+        <span class="brand-mini">p.</span>
+        <p>
+          Laboratório Pessoa <span>·</span> Aprender o porquê. Acompanhar o
+          como.
+        </p>
+        <a href="index.html">Voltar ao início ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>

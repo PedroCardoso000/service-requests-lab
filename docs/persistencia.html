@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Banco e eventos: guia didático do cadastro de Pessoa em .NET."
+    />
+    <title>Banco e eventos · Laboratório Pessoa</title>
+    <script src="assets/tema.js"></script>
+    <link rel="stylesheet" href="assets/documentacao.css" />
+    <link rel="stylesheet" href="assets/simulador.css" />
+    <link rel="stylesheet" href="assets/tema.css" />
+    <script src="assets/documentacao.js" defer></script>
+  </head>
+  <body class="document-page">
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <aside class="sidebar" aria-label="Navegação do guia">
+      <a class="brand" href="index.html"
+        ><span class="brand-icon" aria-hidden="true">p<span>.</span></span
+        ><span
+          >Laboratório Pessoa<small>CÓDIGO ABERTO, IDEIAS CLARAS</small></span
+        ></a
+      >
+      <p class="nav-caption">GUIA DE ESTUDO</p>
+      <nav>
+        <a href="index.html"><span>01</span> Visão geral</a>
+        <a href="simulador.html"
+          ><span>02</span> Explore a requisição
+          <i class="live-dot" aria-hidden="true"></i
+        ></a>
+        <a href="arquitetura.html"><span>03</span> Clean Architecture</a>
+        <a href="dominio.html"><span>04</span> Domínio e DDD</a>
+        <a href="value-objects.html"><span>05</span> Nome e Email</a>
+        <a href="mediator.html"><span>06</span> UseCases e Mediator</a>
+        <a href="dependencias.html"><span>07</span> Injeção e inversão</a>
+        <a href="contratos.html"><span>08</span> Request, DTO, Response</a>
+        <a class="active" aria-current="page" href="persistencia.html"
+          ><span>09</span> Banco e eventos</a
+        >
+        <a href="pratica.html"><span>10</span> Execute e depure</a>
+        <a href="referencias.html"><span>11</span> Referências e limites</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot" aria-hidden="true"></span> Funciona offline
+        <p>HTML, CSS e JavaScript.<br />O código do projeto é o exemplo.</p>
+      </div>
+      <a class="back-link" href="../README.md">↗ README da solução</a>
+    </aside>
+    <main id="conteudo">
+      <header class="topbar">
+        <span>LABORATÓRIO PESSOA / BANCO E EVENTOS</span>
+        <div class="topbar-actions">
+          <a href="simulador.html">Abrir simulador ↗</a
+          ><button
+            class="theme-toggle"
+            id="alternar-tema"
+            type="button"
+            aria-label="Ativar tema noturno"
+          >
+            <span data-tema-icone aria-hidden="true">☾</span
+            ><span data-tema-texto>Noturno</span>
+          </button>
+        </div>
+      </header>
+      <section
+        id="persistencia"
+        class="chapter"
+        aria-labelledby="persist-titulo"
+      >
+        <span class="section-number">09 / DO OBJETO À COLUNA</span>
+        <h1 id="persist-titulo">A Infra conhece o domínio.</h1>
+        <p class="section-intro">
+          Conhecer um conceito não significa ser dono dele. PessoasDbContext usa
+          Nome e Email para configurar sua persistência. As classes e suas
+          regras continuam no Core.
+        </p>
+        <div class="value-journey">
+          <div>
+            <small>CORE</small><code>Email { Valor = "ana@example.com" }</code
+            ><span>significado e validação</span>
+          </div>
+          <b aria-hidden="true">⇄</b>
+          <div>
+            <small>INFRASTRUCTURE</small><code>HasConversion(...)</code
+            ><span>conversão entre objeto e texto</span>
+          </div>
+          <b aria-hidden="true">⇄</b>
+          <div>
+            <small>SQLITE</small><code>"ana@example.com"</code
+            ><span>representação armazenada</span>
+          </div>
+        </div>
+        <div class="two-columns">
+          <article class="card">
+            <h3>Repositório</h3>
+            <p>
+              Implementa <code>IPessoaRepositorio</code>. Nossas gravações
+              chamam <code>SaveChangesAsync</code> antes de terminar. Consultas
+              usam <code>AsNoTracking</code>, adequado ao fluxo que atualiza
+              explicitamente a entidade depois.
+            </p>
+            <p>
+              Na listagem, a consulta só é executada ao chegar em
+              <code>ToListAsync</code>. Não há paginação neste contrato.
+            </p>
+          </article>
+          <article class="card">
+            <h3>DbContext</h3>
+            <p>
+              Configura como o EF transforma objetos em registros e registros em
+              objetos. O contexto usa o construtor privado da entidade na
+              leitura e as fábricas para reconstruir Value Objects não nulos.
+            </p>
+            <p>
+              Um valor inválido já armazenado vira
+              <code>InvalidDataException</code> e erro 500. Não é tratado como
+              erro 400 da requisição que apenas consultou o registro.
+            </p>
+          </article>
+        </div>
+        <h3>Evento de domínio: um fato do modelo</h3>
+        <div class="event-flow">
+          <div>
+            <span class="badge core">Pessoa.Criar</span
+            ><strong>PessoaCriada</strong
+            ><span>registra o estado daquele momento</span>
+          </div>
+          <span aria-hidden="true">→</span>
+          <div>
+            <span class="badge core">Pessoa.Eventos</span
+            ><strong>Coleção em memória</strong
+            ><span>somente leitura para o consumidor</span>
+          </div>
+          <span aria-hidden="true">→</span>
+          <div class="event-limit">
+            <strong>Limite atual</strong
+            ><span
+              >Sem despacho, histórico persistido<br />ou consumidor de
+              eventos</span
+            >
+          </div>
+        </div>
+        <p>
+          O evento é registrado antes da gravação. Se o banco falhar, esse
+          evento em memória não comprova persistência. O Mediator utilizado para
+          Commands e Queries não publica automaticamente esses eventos.
+          Recuperar uma Pessoa do banco também não registra PessoaCriada.
+        </p>
+        <h3>Migrações são a evolução do banco</h3>
+        <p>
+          As migrações ficam na Infrastructure e são aplicadas por
+          <code>Database.MigrateAsync</code>. Elas atualizam o schema existente
+          conforme o histórico. Não usamos <code>EnsureCreated</code> em
+          substituição a esse histórico.
+        </p>
+        <p>
+          O perfil local <code>http</code> e o Compose de desenvolvimento
+          habilitam <code>Database__ApplyMigrations=true</code>. A inicialização
+          aguarda as migrações antes de abrir a API para requisições.
+        </p>
+      </section>
+      <nav class="chapter-pager" aria-label="Navegação entre capítulos">
+        <a href="contratos.html"
+          ><small>← ANTERIOR</small><strong>Request, DTO e Response</strong></a
+        ><a class="next-chapter" href="pratica.html"
+          ><small>PRÓXIMO →</small><strong>Execute e depure</strong></a
+        >
+      </nav>
+      <footer>
+        <span class="brand-mini">p.</span>
+        <p>
+          Laboratório Pessoa <span>·</span> Aprender o porquê. Acompanhar o
+          como.
+        </p>
+        <a href="index.html">Voltar ao início ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>

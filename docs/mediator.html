@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="UseCases e Mediator: guia didático do cadastro de Pessoa em .NET."
+    />
+    <title>UseCases e Mediator · Laboratório Pessoa</title>
+    <script src="assets/tema.js"></script>
+    <link rel="stylesheet" href="assets/documentacao.css" />
+    <link rel="stylesheet" href="assets/simulador.css" />
+    <link rel="stylesheet" href="assets/tema.css" />
+    <script src="assets/documentacao.js" defer></script>
+  </head>
+  <body class="document-page">
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <aside class="sidebar" aria-label="Navegação do guia">
+      <a class="brand" href="index.html"
+        ><span class="brand-icon" aria-hidden="true">p<span>.</span></span
+        ><span
+          >Laboratório Pessoa<small>CÓDIGO ABERTO, IDEIAS CLARAS</small></span
+        ></a
+      >
+      <p class="nav-caption">GUIA DE ESTUDO</p>
+      <nav>
+        <a href="index.html"><span>01</span> Visão geral</a>
+        <a href="simulador.html"
+          ><span>02</span> Explore a requisição
+          <i class="live-dot" aria-hidden="true"></i
+        ></a>
+        <a href="arquitetura.html"><span>03</span> Clean Architecture</a>
+        <a href="dominio.html"><span>04</span> Domínio e DDD</a>
+        <a href="value-objects.html"><span>05</span> Nome e Email</a>
+        <a class="active" aria-current="page" href="mediator.html"
+          ><span>06</span> UseCases e Mediator</a
+        >
+        <a href="dependencias.html"><span>07</span> Injeção e inversão</a>
+        <a href="contratos.html"><span>08</span> Request, DTO, Response</a>
+        <a href="persistencia.html"><span>09</span> Banco e eventos</a>
+        <a href="pratica.html"><span>10</span> Execute e depure</a>
+        <a href="referencias.html"><span>11</span> Referências e limites</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot" aria-hidden="true"></span> Funciona offline
+        <p>HTML, CSS e JavaScript.<br />O código do projeto é o exemplo.</p>
+      </div>
+      <a class="back-link" href="../README.md">↗ README da solução</a>
+    </aside>
+    <main id="conteudo">
+      <header class="topbar">
+        <span>LABORATÓRIO PESSOA / USECASES E MEDIATOR</span>
+        <div class="topbar-actions">
+          <a href="simulador.html">Abrir simulador ↗</a
+          ><button
+            class="theme-toggle"
+            id="alternar-tema"
+            type="button"
+            aria-label="Ativar tema noturno"
+          >
+            <span data-tema-icone aria-hidden="true">☾</span
+            ><span data-tema-texto>Noturno</span>
+          </button>
+        </div>
+      </header>
+      <section id="mediator" class="chapter" aria-labelledby="med-titulo">
+        <span class="section-number">06 / QUEM RECEBE O PEDIDO?</span>
+        <h1 id="med-titulo">Mensagem, encaminhamento, execução.</h1>
+        <p class="section-intro">
+          Um caso de uso representa uma ação da aplicação. O handler coordena os
+          passos. O Mediator encaminha a mensagem para esse handler dentro do
+          mesmo processo.
+        </p>
+        <div class="mediator-example">
+          <div>
+            <small>01 / API SOLICITA</small
+            ><code>Send(new CriarPessoaCommand(...))</code>
+          </div>
+          <span aria-hidden="true">→</span>
+          <div>
+            <small>02 / ASSOCIAÇÃO POR TIPO</small
+            ><code>ICommandHandler&lt;CriarPessoaCommand, Guid&gt;</code>
+          </div>
+          <span aria-hidden="true">→</span>
+          <div>
+            <small>03 / USECASE EXECUTA</small
+            ><code>CriarPessoaCommandHandler.Handle(...)</code>
+          </div>
+        </div>
+        <p>
+          A interface informa qual mensagem o handler atende e qual resultado
+          devolve. O nome da classe é uma convenção de leitura. O encaminhamento
+          não depende de procurar uma classe com um nome parecido.
+        </p>
+        <div class="two-columns">
+          <article class="card">
+            <span class="badge usecases">COMMAND</span>
+            <h3>Quero mudar algo</h3>
+            <p>
+              Criar, alterar e remover. O resultado pode ser um ID ou uma
+              indicação de que o cadastro foi encontrado.
+            </p>
+          </article>
+          <article class="card">
+            <span class="badge api">QUERY</span>
+            <h3>Quero consultar algo</h3>
+            <p>
+              Buscar e listar. Retornam DTOs. A consulta não altera o estado de
+              negócio da Pessoa.
+            </p>
+          </article>
+        </div>
+        <details open>
+          <summary>Como o Mediator encontra os handlers neste projeto?</summary>
+          <p>
+            <code>ConfiguracaoMediator</code> registra o serviço e aponta o
+            assembly de UseCases por meio de
+            <code>typeof(CriarPessoaCommand)</code>. A biblioteca
+            <a
+              href="https://github.com/martinothamar/Mediator"
+              target="_blank"
+              rel="noopener"
+              >Mediator, de Martin Othamar</a
+            >, usa um gerador de código na compilação para produzir o
+            encaminhamento e os registros necessários. Ela é uma biblioteca
+            externa; não é o MediatR nem uma funcionalidade nativa do .NET.
+          </p>
+        </details>
+        <details>
+          <summary>Preciso de Mediator para seguir Clean Architecture?</summary>
+          <p>
+            Não. Uma interface específica, como <code>IListarPessoas</code>, com
+            um método <code>ExecutarAsync</code>, também permite chamar o caso
+            de uso diretamente. Aqui adotamos mensagens e handlers para estudar
+            o padrão da referência. <code>Send</code> não envia uma mensagem
+            para uma fila, outro servidor ou outro serviço HTTP.
+          </p>
+        </details>
+        <div class="callout">
+          <strong>O domínio não é o handler.</strong>
+          <p>
+            O handler carrega Pessoa, constrói os valores, chama seus
+            comportamentos e solicita persistência. Ele não deve assumir as
+            regras que pertencem ao agregado. Criar um Command e um Handler não
+            torna o caso de uso automaticamente bem dividido.
+          </p>
+        </div>
+      </section>
+      <nav class="chapter-pager" aria-label="Navegação entre capítulos">
+        <a href="value-objects.html"
+          ><small>← ANTERIOR</small><strong>Nome e Email</strong></a
+        ><a class="next-chapter" href="dependencias.html"
+          ><small>PRÓXIMO →</small><strong>Injeção e inversão</strong></a
+        >
+      </nav>
+      <footer>
+        <span class="brand-mini">p.</span>
+        <p>
+          Laboratório Pessoa <span>·</span> Aprender o porquê. Acompanhar o
+          como.
+        </p>
+        <a href="index.html">Voltar ao início ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>

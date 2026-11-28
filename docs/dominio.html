@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Domínio e DDD: guia didático do cadastro de Pessoa em .NET."
+    />
+    <title>Domínio e DDD · Laboratório Pessoa</title>
+    <script src="assets/tema.js"></script>
+    <link rel="stylesheet" href="assets/documentacao.css" />
+    <link rel="stylesheet" href="assets/simulador.css" />
+    <link rel="stylesheet" href="assets/tema.css" />
+    <script src="assets/documentacao.js" defer></script>
+  </head>
+  <body class="document-page">
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <aside class="sidebar" aria-label="Navegação do guia">
+      <a class="brand" href="index.html"
+        ><span class="brand-icon" aria-hidden="true">p<span>.</span></span
+        ><span
+          >Laboratório Pessoa<small>CÓDIGO ABERTO, IDEIAS CLARAS</small></span
+        ></a
+      >
+      <p class="nav-caption">GUIA DE ESTUDO</p>
+      <nav>
+        <a href="index.html"><span>01</span> Visão geral</a>
+        <a href="simulador.html"
+          ><span>02</span> Explore a requisição
+          <i class="live-dot" aria-hidden="true"></i
+        ></a>
+        <a href="arquitetura.html"><span>03</span> Clean Architecture</a>
+        <a class="active" aria-current="page" href="dominio.html"
+          ><span>04</span> Domínio e DDD</a
+        >
+        <a href="value-objects.html"><span>05</span> Nome e Email</a>
+        <a href="mediator.html"><span>06</span> UseCases e Mediator</a>
+        <a href="dependencias.html"><span>07</span> Injeção e inversão</a>
+        <a href="contratos.html"><span>08</span> Request, DTO, Response</a>
+        <a href="persistencia.html"><span>09</span> Banco e eventos</a>
+        <a href="pratica.html"><span>10</span> Execute e depure</a>
+        <a href="referencias.html"><span>11</span> Referências e limites</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot" aria-hidden="true"></span> Funciona offline
+        <p>HTML, CSS e JavaScript.<br />O código do projeto é o exemplo.</p>
+      </div>
+      <a class="back-link" href="../README.md">↗ README da solução</a>
+    </aside>
+    <main id="conteudo">
+      <header class="topbar">
+        <span>LABORATÓRIO PESSOA / DOMÍNIO E DDD</span>
+        <div class="topbar-actions">
+          <a href="simulador.html">Abrir simulador ↗</a
+          ><button
+            class="theme-toggle"
+            id="alternar-tema"
+            type="button"
+            aria-label="Ativar tema noturno"
+          >
+            <span data-tema-icone aria-hidden="true">☾</span
+            ><span data-tema-texto>Noturno</span>
+          </button>
+        </div>
+      </header>
+      <section id="dominio" class="chapter" aria-labelledby="dom-titulo">
+        <span class="section-number">04 / O VOCABULÁRIO DO NEGÓCIO</span>
+        <h1 id="dom-titulo">DDD começa pelo significado.</h1>
+        <p class="section-intro">
+          Domain-Driven Design orienta a modelagem a partir do domínio. Aqui, o
+          recorte é pequeno: cadastrar e manter pessoas. A linguagem do código
+          acompanha esse recorte.
+        </p>
+        <div class="domain-map">
+          <div class="aggregate-label">LIMITE DO AGREGADO</div>
+          <div class="aggregate-root">
+            <span class="badge core">RAIZ</span><strong>Pessoa</strong
+            ><code>Id · Nome · Email</code><span>Criar() · AlterarDados()</span>
+          </div>
+          <div class="domain-children">
+            <div><strong>Nome</strong><span>Valor + regras próprias</span></div>
+            <div>
+              <strong>Email</strong><span>Valor + regras próprias</span>
+            </div>
+          </div>
+          <p>
+            Quem está de fora solicita comportamentos a Pessoa. As propriedades
+            têm alteração privada.
+          </p>
+        </div>
+        <div class="concept-grid">
+          <article class="card">
+            <span class="index">01</span>
+            <h3>Entidade</h3>
+            <p>
+              Possui identidade. Se Ana muda seu nome para Beatriz, o
+              <code>Id</code> permanece: continua sendo a mesma Pessoa.
+            </p>
+          </article>
+          <article class="card">
+            <span class="index">02</span>
+            <h3>Agregado</h3>
+            <p>
+              É um limite de consistência. Pessoa reúne seu estado e seus Value
+              Objects e controla as mudanças desse conjunto.
+            </p>
+          </article>
+          <article class="card">
+            <span class="index">03</span>
+            <h3>Raiz do agregado</h3>
+            <p>
+              Pessoa é o ponto de entrada para alterar esse estado.
+              <code>IAggregateRoot</code> identifica o papel; a interface vazia
+              não implementa regras.
+            </p>
+          </article>
+          <article class="card">
+            <span class="index">04</span>
+            <h3>Invariante</h3>
+            <p>
+              É uma condição que o modelo deve preservar. Um objeto Email criado
+              pela fábrica precisa atender às suas regras de formato.
+            </p>
+          </article>
+        </div>
+        <div class="two-columns">
+          <div>
+            <h3>Comportamento muda estado</h3>
+            <p>
+              <code>Pessoa.Criar</code> gera o ID e registra
+              <code>PessoaCriada</code>. <code>AlterarDados</code> compara os
+              valores, preserva o ID e registra
+              <code>DadosPessoaAlterados</code> apenas quando algo muda.
+            </p>
+            <p>
+              O UseCase escolhe o momento de chamar esses métodos. A decisão
+              sobre como o estado é alterado pertence ao agregado.
+            </p>
+          </div>
+          <div class="code-card">
+            <span>EM VEZ DE ALTERAR PROPRIEDADES LIVREMENTE</span>
+            <pre><code>// Solicita uma mudança ao agregado.
+pessoa.AlterarDados(nome, email);
+
+// AlterarDados retorna false se os valores
+// já forem iguais. O UseCase evita gravar.</code></pre>
+          </div>
+        </div>
+        <details>
+          <summary>Uma guarda é uma regra de negócio?</summary>
+          <p>
+            Uma guarda é uma forma de interromper uma execução inválida
+            antecipadamente. A regra define o que é permitido; a guarda é uma
+            técnica para protegê-la. Nome rejeita texto vazio no Core. A API
+            rejeita JSON com campos não aceitos. O UseCase trata a ausência de
+            uma pessoa buscada. Cada responsabilidade tem seu lugar.
+          </p>
+        </details>
+        <details>
+          <summary>Por que Nome e Email podem ser nulos?</summary>
+          <p>
+            O contrato atual permite a ausência desses atributos. O UseCase
+            transforma ausência em <code>null</code>, sem criar o Value Object.
+            Quando um texto é informado, a fábrica exige um valor válido. Assim,
+            <code>null</code> e <code>" "</code> têm resultados diferentes.
+            Tornar esses dados obrigatórios seria uma nova decisão do domínio.
+          </p>
+        </details>
+      </section>
+      <nav class="chapter-pager" aria-label="Navegação entre capítulos">
+        <a href="arquitetura.html"
+          ><small>← ANTERIOR</small><strong>Clean Architecture</strong></a
+        ><a class="next-chapter" href="value-objects.html"
+          ><small>PRÓXIMO →</small><strong>Nome e Email</strong></a
+        >
+      </nav>
+      <footer>
+        <span class="brand-mini">p.</span>
+        <p>
+          Laboratório Pessoa <span>·</span> Aprender o porquê. Acompanhar o
+          como.
+        </p>
+        <a href="index.html">Voltar ao início ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>
