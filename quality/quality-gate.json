@@ -1,0 +1,12 @@
+{
+  "name": "Service Requests - 100%",
+  "conditions": [
+    { "metric": "coverage", "op": "LT", "error": "100" },
+    { "metric": "line_coverage", "op": "LT", "error": "100" },
+    { "metric": "branch_coverage", "op": "LT", "error": "100" },
+    { "metric": "new_coverage", "op": "LT", "error": "100" },
+    { "metric": "violations", "op": "GT", "error": "0" },
+    { "metric": "security_hotspots_reviewed", "op": "LT", "error": "100" },
+    { "metric": "duplicated_lines_density", "op": "GT", "error": "3" }
+  ]
+}
