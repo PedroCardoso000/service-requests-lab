@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Visão geral: guia didático do cadastro de Pessoa em .NET."
+    />
+    <title>Visão geral · Laboratório Pessoa</title>
+    <script src="assets/tema.js"></script>
+    <link rel="stylesheet" href="assets/documentacao.css" />
+    <link rel="stylesheet" href="assets/simulador.css" />
+    <link rel="stylesheet" href="assets/tema.css" />
+    <script src="assets/documentacao.js" defer></script>
+  </head>
+  <body class="document-page">
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <aside class="sidebar" aria-label="Navegação do guia">
+      <a class="brand" href="index.html"
+        ><span class="brand-icon" aria-hidden="true">p<span>.</span></span
+        ><span
+          >Laboratório Pessoa<small>CÓDIGO ABERTO, IDEIAS CLARAS</small></span
+        ></a
+      >
+      <p class="nav-caption">GUIA DE ESTUDO</p>
+      <nav>
+        <a class="active" aria-current="page" href="index.html"
+          ><span>01</span> Visão geral</a
+        >
+        <a href="simulador.html"
+          ><span>02</span> Explore a requisição
+          <i class="live-dot" aria-hidden="true"></i
+        ></a>
+        <a href="arquitetura.html"><span>03</span> Clean Architecture</a>
+        <a href="dominio.html"><span>04</span> Domínio e DDD</a>
+        <a href="value-objects.html"><span>05</span> Nome e Email</a>
+        <a href="mediator.html"><span>06</span> UseCases e Mediator</a>
+        <a href="dependencias.html"><span>07</span> Injeção e inversão</a>
+        <a href="contratos.html"><span>08</span> Request, DTO, Response</a>
+        <a href="persistencia.html"><span>09</span> Banco e eventos</a>
+        <a href="pratica.html"><span>10</span> Execute e depure</a>
+        <a href="referencias.html"><span>11</span> Referências e limites</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot" aria-hidden="true"></span> Funciona offline
+        <p>HTML, CSS e JavaScript.<br />O código do projeto é o exemplo.</p>
+      </div>
+      <a class="back-link" href="../README.md">↗ README da solução</a>
+    </aside>
+    <main id="conteudo">
+      <header class="topbar">
+        <span>LABORATÓRIO PESSOA / VISÃO GERAL</span>
+        <div class="topbar-actions">
+          <a href="simulador.html">Abrir simulador ↗</a
+          ><button
+            class="theme-toggle"
+            id="alternar-tema"
+            type="button"
+            aria-label="Ativar tema noturno"
+          >
+            <span data-tema-icone aria-hidden="true">☾</span
+            ><span data-tema-texto>Noturno</span>
+          </button>
+        </div>
+      </header>
+      <section class="hero" id="inicio" aria-labelledby="titulo">
+        <div class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span> UM PROJETO
+          PEQUENO. CONCEITOS QUE FICAM.
+        </div>
+        <h1 id="titulo">
+          Entenda o código.<br /><em>Acompanhe cada passo.</em>
+        </h1>
+        <p class="hero-lead">
+          Da requisição ao banco, sem saltar as explicações. Explore o cadastro
+          de Pessoa e descubra como cada camada participa de uma aplicação .NET.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="simulador.html"
+            >Explorar uma requisição <span aria-hidden="true">→</span></a
+          ><a class="button secondary" href="arquitetura.html"
+            >Começar pelos fundamentos</a
+          >
+        </div>
+        <div class="hero-meta">
+          <span>.NET 10</span><span>Minimal APIs</span><span>Mediator</span
+          ><span>EF Core + SQLite</span><span>Leitura + experimentação</span>
+        </div>
+        <div class="overview-grid">
+          <article>
+            <span class="stat-number">04<span> camadas</span></span>
+            <p>
+              API conversa. UseCases coordena.<br />Core protege. Infra
+              persiste.
+            </p>
+          </article>
+          <article>
+            <span class="stat-number">05<span> operações</span></span>
+            <p>Criar, listar, buscar, alterar<br />e remover pessoas.</p>
+          </article>
+          <article>
+            <span class="stat-number">01<span> fio condutor</span></span>
+            <p>A mesma Pessoa, vista por<br />cada responsabilidade.</p>
+          </article>
+        </div>
+        <div class="callout">
+          <strong>Como estudar</strong>
+          <p>
+            Escolha uma operação no simulador. Avance uma etapa por vez, leia a
+            entrada e a saída e localize a linha no Visual Studio. Depois volte
+            aos conceitos para entender a razão das escolhas.
+          </p>
+        </div>
+      </section>
+      <div class="chapter-directory" aria-label="Escolha seu próximo assunto">
+        <a class="chapter-link" href="simulador.html"
+          ><span>02</span><strong>Simulador de requisições</strong
+          ><b aria-hidden="true">↗</b></a
+        ><a class="chapter-link" href="arquitetura.html"
+          ><span>03</span><strong>Clean Architecture</strong
+          ><b aria-hidden="true">↗</b></a
+        ><a class="chapter-link" href="dominio.html"
+          ><span>04</span><strong>Domínio e DDD</strong
+          ><b aria-hidden="true">↗</b></a
+        ><a class="chapter-link" href="value-objects.html"
+          ><span>05</span><strong>Nome e Email</strong
+          ><b aria-hidden="true">↗</b></a
+        ><a class="chapter-link" href="mediator.html"
+          ><span>06</span><strong>UseCases e Mediator</strong
+          ><b aria-hidden="true">↗</b></a
+        ><a class="chapter-link" href="dependencias.html"
+          ><span>07</span><strong>Injeção e inversão</strong
+          ><b aria-hidden="true">↗</b></a
+        ><a class="chapter-link" href="contratos.html"
+          ><span>08</span><strong>Request, DTO e Response</strong
+          ><b aria-hidden="true">↗</b></a
+        ><a class="chapter-link" href="persistencia.html"
+          ><span>09</span><strong>Banco e eventos</strong
+          ><b aria-hidden="true">↗</b></a
+        ><a class="chapter-link" href="pratica.html"
+          ><span>10</span><strong>Execute e depure</strong
+          ><b aria-hidden="true">↗</b></a
+        ><a class="chapter-link" href="referencias.html"
+          ><span>11</span><strong>Referências e limites</strong
+          ><b aria-hidden="true">↗</b></a
+        >
+      </div>
+      <nav class="chapter-pager" aria-label="Navegação entre capítulos">
+        <a class="next-chapter" href="simulador.html"
+          ><small>PRÓXIMO →</small><strong>Simulador de requisições</strong></a
+        >
+      </nav>
+      <footer>
+        <span class="brand-mini">p.</span>
+        <p>
+          Laboratório Pessoa <span>·</span> Aprender o porquê. Acompanhar o
+          como.
+        </p>
+        <a href="index.html">Voltar ao início ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>

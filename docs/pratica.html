@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Execute e depure: guia didático do cadastro de Pessoa em .NET."
+    />
+    <title>Execute e depure · Laboratório Pessoa</title>
+    <script src="assets/tema.js"></script>
+    <link rel="stylesheet" href="assets/documentacao.css" />
+    <link rel="stylesheet" href="assets/simulador.css" />
+    <link rel="stylesheet" href="assets/tema.css" />
+    <script src="assets/documentacao.js" defer></script>
+  </head>
+  <body class="document-page">
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <aside class="sidebar" aria-label="Navegação do guia">
+      <a class="brand" href="index.html"
+        ><span class="brand-icon" aria-hidden="true">p<span>.</span></span
+        ><span
+          >Laboratório Pessoa<small>CÓDIGO ABERTO, IDEIAS CLARAS</small></span
+        ></a
+      >
+      <p class="nav-caption">GUIA DE ESTUDO</p>
+      <nav>
+        <a href="index.html"><span>01</span> Visão geral</a>
+        <a href="simulador.html"
+          ><span>02</span> Explore a requisição
+          <i class="live-dot" aria-hidden="true"></i
+        ></a>
+        <a href="arquitetura.html"><span>03</span> Clean Architecture</a>
+        <a href="dominio.html"><span>04</span> Domínio e DDD</a>
+        <a href="value-objects.html"><span>05</span> Nome e Email</a>
+        <a href="mediator.html"><span>06</span> UseCases e Mediator</a>
+        <a href="dependencias.html"><span>07</span> Injeção e inversão</a>
+        <a href="contratos.html"><span>08</span> Request, DTO, Response</a>
+        <a href="persistencia.html"><span>09</span> Banco e eventos</a>
+        <a class="active" aria-current="page" href="pratica.html"
+          ><span>10</span> Execute e depure</a
+        >
+        <a href="referencias.html"><span>11</span> Referências e limites</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot" aria-hidden="true"></span> Funciona offline
+        <p>HTML, CSS e JavaScript.<br />O código do projeto é o exemplo.</p>
+      </div>
+      <a class="back-link" href="../README.md">↗ README da solução</a>
+    </aside>
+    <main id="conteudo">
+      <header class="topbar">
+        <span>LABORATÓRIO PESSOA / EXECUTE E DEPURE</span>
+        <div class="topbar-actions">
+          <a href="simulador.html">Abrir simulador ↗</a
+          ><button
+            class="theme-toggle"
+            id="alternar-tema"
+            type="button"
+            aria-label="Ativar tema noturno"
+          >
+            <span data-tema-icone aria-hidden="true">☾</span
+            ><span data-tema-texto>Noturno</span>
+          </button>
+        </div>
+      </header>
+      <section id="pratica" class="chapter" aria-labelledby="pratica-titulo">
+        <span class="section-number"
+          >10 / SAIA DO DESENHO, ENTRE NO CÓDIGO</span
+        >
+        <h1 id="pratica-titulo">Seu roteiro no Visual Studio.</h1>
+        <div class="two-columns">
+          <article class="card">
+            <span class="card-label">EXECUÇÃO LOCAL</span>
+            <h3>F5 com o perfil http</h3>
+            <ol class="reading-list">
+              <li>
+                Defina <strong>ServiceRequests.Api</strong> como projeto de
+                inicialização.
+              </li>
+              <li>Selecione <strong>http</strong> e pressione F5.</li>
+              <li>
+                Abra
+                <a
+                  href="http://localhost:5080/swagger"
+                  target="_blank"
+                  rel="noopener"
+                  >localhost:5080/swagger</a
+                >.
+              </li>
+            </ol>
+            <p>
+              Banco padrão:
+              <code>src/ServiceRequests.Api/data/requests.db</code>. O perfil
+              aplica migrações pendentes.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-label">EXECUÇÃO EM CONTAINER</span>
+            <h3>F5 com Docker Compose</h3>
+            <ol class="reading-list">
+              <li>
+                Defina <strong>docker-compose</strong> como projeto de
+                inicialização.
+              </li>
+              <li>Selecione <strong>Docker Compose</strong> e pressione F5.</li>
+              <li>
+                Abra
+                <a
+                  href="http://localhost:8080/swagger"
+                  target="_blank"
+                  rel="noopener"
+                  >localhost:8080/swagger</a
+                >.
+              </li>
+            </ol>
+            <p>
+              Banco: <code>/app/data/requests.db</code> no volume
+              <code>people-data</code>. É independente do arquivo local.
+            </p>
+          </article>
+        </div>
+        <div class="debug-recipe">
+          <span class="panel-caption">PRIMEIRO EXERCÍCIO</span>
+          <h3>Depure GET /pessoas</h3>
+          <ol class="reading-list">
+            <li>
+              No simulador, selecione <strong>Listar</strong> e acompanhe os
+              arquivos de cada etapa.
+            </li>
+            <li>
+              Coloque breakpoints no <code>ListarPessoasHandler</code>, no
+              <code>ListarPessoasQueryHandler</code> e em
+              <code>PessoaRepositorio.ListarAsync</code>.
+            </li>
+            <li>
+              Dispare o GET pelo Swagger. Inspecione <code>repositorio</code>: o
+              contrato é IPessoaRepositorio; a instância é PessoaRepositorio.
+            </li>
+            <li>
+              Use F5 para atravessar o Mediator até o próximo breakpoint.
+              Observe a lista antes e depois da projeção para DTO.
+            </li>
+            <li>
+              No retorno, veja o mapeamento para PessoaResumoResposta. O Email
+              fica fora do contrato da listagem.
+            </li>
+          </ol>
+        </div>
+        <div class="shortcut-grid">
+          <div><kbd>F9</kbd><span>Marcar breakpoint</span></div>
+          <div><kbd>F10</kbd><span>Executar a linha</span></div>
+          <div><kbd>F11</kbd><span>Entrar no método</span></div>
+          <div><kbd>Shift + F11</kbd><span>Sair do método</span></div>
+          <div><kbd>F5</kbd><span>Continuar execução</span></div>
+        </div>
+        <p>
+          Os métodos <code>Mapear</code> registram as rotas na inicialização;
+          eles não são executados a cada requisição. Para acompanhar o pedido
+          HTTP, comece no handler da API. Use a janela <strong>Locals</strong> e
+          a <strong>Call Stack</strong> para inspecionar valores e chamadas.
+        </p>
+        <details>
+          <summary>
+            O breakpoint ficou vazio ou a API não responde. O que conferir?
+          </summary>
+          <p>
+            Confira o projeto e o perfil selecionados, a porta usada pelo
+            cliente e se o depurador carregou os símbolos da versão atual. Se a
+            execução estiver pausada em um breakpoint, a requisição aguarda até
+            você continuar. Reconstrua e reinicie a depuração após alterações
+            estruturais. Não use “Definir próxima instrução” para pular a
+            criação do builder ou de outras variáveis: isso pode deixá-las sem
+            inicialização.
+          </p>
+        </details>
+        <div class="two-columns">
+          <article class="card">
+            <h3>Testes unitários</h3>
+            <p>
+              Verificam o agregado, as fábricas dos Value Objects e a
+              coordenação dos handlers. Não precisam iniciar servidor ou banco
+              real para testar as regras de domínio.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Testes de integração</h3>
+            <p>
+              Exercitam o contrato HTTP, o Mediator real, SQLite temporário,
+              migrações, inicialização e Swagger. Os arquivos temporários são
+              independentes do banco usado no desenvolvimento.
+            </p>
+          </article>
+        </div>
+        <div class="code-card">
+          <span>NA RAIZ DA SOLUÇÃO / POWERSHELL</span>
+          <pre><code>./scripts/test.ps1
+
+# Aplique migrações e encerre, sem abrir a API:
+dotnet run --project src/ServiceRequests.Api --no-launch-profile -- --Database:MigrateOnly=true</code></pre>
+        </div>
+      </section>
+      <nav class="chapter-pager" aria-label="Navegação entre capítulos">
+        <a href="persistencia.html"
+          ><small>← ANTERIOR</small><strong>Banco e eventos</strong></a
+        ><a class="next-chapter" href="referencias.html"
+          ><small>PRÓXIMO →</small><strong>Referências e limites</strong></a
+        >
+      </nav>
+      <footer>
+        <span class="brand-mini">p.</span>
+        <p>
+          Laboratório Pessoa <span>·</span> Aprender o porquê. Acompanhar o
+          como.
+        </p>
+        <a href="index.html">Voltar ao início ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>

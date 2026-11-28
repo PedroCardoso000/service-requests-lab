@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Request, DTO e Response: guia didático do cadastro de Pessoa em .NET."
+    />
+    <title>Request, DTO e Response · Laboratório Pessoa</title>
+    <script src="assets/tema.js"></script>
+    <link rel="stylesheet" href="assets/documentacao.css" />
+    <link rel="stylesheet" href="assets/simulador.css" />
+    <link rel="stylesheet" href="assets/tema.css" />
+    <script src="assets/documentacao.js" defer></script>
+  </head>
+  <body class="document-page">
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <aside class="sidebar" aria-label="Navegação do guia">
+      <a class="brand" href="index.html"
+        ><span class="brand-icon" aria-hidden="true">p<span>.</span></span
+        ><span
+          >Laboratório Pessoa<small>CÓDIGO ABERTO, IDEIAS CLARAS</small></span
+        ></a
+      >
+      <p class="nav-caption">GUIA DE ESTUDO</p>
+      <nav>
+        <a href="index.html"><span>01</span> Visão geral</a>
+        <a href="simulador.html"
+          ><span>02</span> Explore a requisição
+          <i class="live-dot" aria-hidden="true"></i
+        ></a>
+        <a href="arquitetura.html"><span>03</span> Clean Architecture</a>
+        <a href="dominio.html"><span>04</span> Domínio e DDD</a>
+        <a href="value-objects.html"><span>05</span> Nome e Email</a>
+        <a href="mediator.html"><span>06</span> UseCases e Mediator</a>
+        <a href="dependencias.html"><span>07</span> Injeção e inversão</a>
+        <a class="active" aria-current="page" href="contratos.html"
+          ><span>08</span> Request, DTO, Response</a
+        >
+        <a href="persistencia.html"><span>09</span> Banco e eventos</a>
+        <a href="pratica.html"><span>10</span> Execute e depure</a>
+        <a href="referencias.html"><span>11</span> Referências e limites</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot" aria-hidden="true"></span> Funciona offline
+        <p>HTML, CSS e JavaScript.<br />O código do projeto é o exemplo.</p>
+      </div>
+      <a class="back-link" href="../README.md">↗ README da solução</a>
+    </aside>
+    <main id="conteudo">
+      <header class="topbar">
+        <span>LABORATÓRIO PESSOA / REQUEST, DTO E RESPONSE</span>
+        <div class="topbar-actions">
+          <a href="simulador.html">Abrir simulador ↗</a
+          ><button
+            class="theme-toggle"
+            id="alternar-tema"
+            type="button"
+            aria-label="Ativar tema noturno"
+          >
+            <span data-tema-icone aria-hidden="true">☾</span
+            ><span data-tema-texto>Noturno</span>
+          </button>
+        </div>
+      </header>
+      <section
+        id="contratos"
+        class="chapter"
+        aria-labelledby="contratos-titulo"
+      >
+        <span class="section-number">08 / OS DADOS ATRAVESSAM FRONTEIRAS</span>
+        <h1 id="contratos-titulo">Três contratos, três propósitos.</h1>
+        <div class="concept-grid three">
+          <article class="card">
+            <span class="badge api">REQUEST · API</span>
+            <h3>O que aceitamos</h3>
+            <p>
+              <code>CriarPessoaRequest</code> aceita Nome e Email. Campos JSON
+              desconhecidos são rejeitados. O cliente não escolhe o ID da
+              criação.
+            </p>
+          </article>
+          <article class="card">
+            <span class="badge usecases">DTO · USECASES</span>
+            <h3>O que o caso de uso retorna</h3>
+            <p>
+              <code>PessoaDto</code> representa o detalhe.
+              <code>PessoaResumoDto</code> contém ID e nome para a listagem.
+              Ambos usam valores simples.
+            </p>
+          </article>
+          <article class="card">
+            <span class="badge api">RESPONSE · API</span>
+            <h3>O que entregamos</h3>
+            <p>
+              A API define o formato externo. A criação devolve só o ID; a lista
+              não expõe Email. O agregado não é serializado diretamente.
+            </p>
+          </article>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>
+              Contrato HTTP atual
+            </caption>
+            <thead>
+              <tr>
+                <th>Operação</th>
+                <th>Sucesso</th>
+                <th>Conteúdo da resposta</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>POST /pessoas</td>
+                <td>201 Created</td>
+                <td>ID + cabeçalho Location</td>
+              </tr>
+              <tr>
+                <td>GET /pessoas</td>
+                <td>200 OK</td>
+                <td>Lista de ID e Nome; pode ser []</td>
+              </tr>
+              <tr>
+                <td>GET /pessoas/{id}</td>
+                <td>200 OK</td>
+                <td>ID, Nome e Email</td>
+              </tr>
+              <tr>
+                <td>PUT /pessoas/{id}</td>
+                <td>204 No Content</td>
+                <td>Sem corpo</td>
+              </tr>
+              <tr>
+                <td>DELETE /pessoas/{id}</td>
+                <td>204 No Content</td>
+                <td>Sem corpo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Na alteração, o ID vem da rota e os atributos vêm do corpo. O contrato
+          atual de PUT permite valores nulos; omitir um atributo o converte em
+          null. Não é uma alteração parcial no estilo PATCH.
+        </p>
+        <div class="callout warning">
+          <strong>Limitar campos é uma proteção de contrato.</strong>
+          <p>
+            Aceitar somente dados previstos e entregar apenas os necessários
+            reduz exposição e atribuição indevida de campos. Isso não substitui
+            autenticação ou autorização, que não estão implementadas neste
+            laboratório.
+          </p>
+        </div>
+      </section>
+      <nav class="chapter-pager" aria-label="Navegação entre capítulos">
+        <a href="dependencias.html"
+          ><small>← ANTERIOR</small><strong>Injeção e inversão</strong></a
+        ><a class="next-chapter" href="persistencia.html"
+          ><small>PRÓXIMO →</small><strong>Banco e eventos</strong></a
+        >
+      </nav>
+      <footer>
+        <span class="brand-mini">p.</span>
+        <p>
+          Laboratório Pessoa <span>·</span> Aprender o porquê. Acompanhar o
+          como.
+        </p>
+        <a href="index.html">Voltar ao início ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Injeção e inversão: guia didático do cadastro de Pessoa em .NET."
+    />
+    <title>Injeção e inversão · Laboratório Pessoa</title>
+    <script src="assets/tema.js"></script>
+    <link rel="stylesheet" href="assets/documentacao.css" />
+    <link rel="stylesheet" href="assets/simulador.css" />
+    <link rel="stylesheet" href="assets/tema.css" />
+    <script src="assets/documentacao.js" defer></script>
+  </head>
+  <body class="document-page">
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <aside class="sidebar" aria-label="Navegação do guia">
+      <a class="brand" href="index.html"
+        ><span class="brand-icon" aria-hidden="true">p<span>.</span></span
+        ><span
+          >Laboratório Pessoa<small>CÓDIGO ABERTO, IDEIAS CLARAS</small></span
+        ></a
+      >
+      <p class="nav-caption">GUIA DE ESTUDO</p>
+      <nav>
+        <a href="index.html"><span>01</span> Visão geral</a>
+        <a href="simulador.html"
+          ><span>02</span> Explore a requisição
+          <i class="live-dot" aria-hidden="true"></i
+        ></a>
+        <a href="arquitetura.html"><span>03</span> Clean Architecture</a>
+        <a href="dominio.html"><span>04</span> Domínio e DDD</a>
+        <a href="value-objects.html"><span>05</span> Nome e Email</a>
+        <a href="mediator.html"><span>06</span> UseCases e Mediator</a>
+        <a class="active" aria-current="page" href="dependencias.html"
+          ><span>07</span> Injeção e inversão</a
+        >
+        <a href="contratos.html"><span>08</span> Request, DTO, Response</a>
+        <a href="persistencia.html"><span>09</span> Banco e eventos</a>
+        <a href="pratica.html"><span>10</span> Execute e depure</a>
+        <a href="referencias.html"><span>11</span> Referências e limites</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot" aria-hidden="true"></span> Funciona offline
+        <p>HTML, CSS e JavaScript.<br />O código do projeto é o exemplo.</p>
+      </div>
+      <a class="back-link" href="../README.md">↗ README da solução</a>
+    </aside>
+    <main id="conteudo">
+      <header class="topbar">
+        <span>LABORATÓRIO PESSOA / INJEÇÃO E INVERSÃO</span>
+        <div class="topbar-actions">
+          <a href="simulador.html">Abrir simulador ↗</a
+          ><button
+            class="theme-toggle"
+            id="alternar-tema"
+            type="button"
+            aria-label="Ativar tema noturno"
+          >
+            <span data-tema-icone aria-hidden="true">☾</span
+            ><span data-tema-texto>Noturno</span>
+          </button>
+        </div>
+      </header>
+      <section id="dependencias" class="chapter" aria-labelledby="di-titulo">
+        <span class="section-number">07 / AS PEÇAS SE ENCAIXAM</span>
+        <h1 id="di-titulo">Quem cria quem?</h1>
+        <p class="section-intro">
+          Injeção de dependência entrega os objetos necessários a uma classe.
+          Inversão de dependência organiza o código para depender de abstrações.
+          Uma técnica de construção; um princípio de desenho.
+        </p>
+        <div class="two-columns">
+          <article class="card">
+            <span class="card-label">INVERSÃO / CONTRATO</span>
+            <h3>“Preciso de um repositório.”</h3>
+            <pre class="inline-code"><code>ListarPessoasQueryHandler(
+    IPessoaRepositorio repositorio)</code></pre>
+            <p>
+              UseCases conhece a interface do Core. Infrastructure implementa
+              essa interface. O caso de uso não referencia EF ou SQLite.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-label">INJEÇÃO / ENTREGA</span>
+            <h3>“Aqui está a implementação.”</h3>
+            <pre class="inline-code"><code>servicos.AddScoped&lt;
+    IPessoaRepositorio,
+    PessoaRepositorio&gt;();</code></pre>
+            <p>
+              Esse registro ensina ao container .NET qual implementação fornecer
+              quando alguém solicitar o contrato.
+            </p>
+          </article>
+        </div>
+        <div class="injection-chain">
+          <span>DbContextOptions configuradas</span><b>→</b
+          ><span>PessoasDbContext</span><b>→</b><span>PessoaRepositorio</span
+          ><b>→</b><span>QueryHandler</span>
+        </div>
+        <p>
+          O container resolve as dependências dos construtores.
+          <code>AddDbContext</code> informa como criar o contexto;
+          <code>AddScoped</code> relaciona a interface ao repositório. O
+          Mediator encaminha a consulta para um handler que recebe essas
+          dependências.
+        </p>
+        <details>
+          <summary>Essa sintaxe no nome da classe é um construtor?</summary>
+          <p>
+            Sim.
+            <code>class PessoaRepositorio(PessoasDbContext banco)</code> utiliza
+            um construtor primário do C#. A classe recebe o contexto como
+            argumento. Não há uma busca automática pelo banco baseada no nome do
+            parâmetro.
+          </p>
+        </details>
+        <details>
+          <summary>É possível injetar sem um container?</summary>
+          <pre
+            class="inline-code"
+          ><code>var repositorio = new PessoaRepositorio(banco);
+var handler = new ListarPessoasQueryHandler(repositorio);</code></pre>
+          <p>
+            Sim. Aqui fazemos a montagem manualmente. Receber uma classe
+            concreta pelo construtor também é injeção; depender de uma interface
+            é uma decisão adicional que apoia a inversão de dependência.
+          </p>
+        </details>
+        <div class="lifetime-card">
+          <div class="section-heading compact">
+            <div>
+              <span class="panel-caption">EXPERIMENTE O TEMPO DE VIDA</span>
+              <h3>Quando uma instância é reutilizada?</h3>
+            </div>
+            <label class="sr-only" for="tempo-vida">Tempo de vida</label
+            ><select id="tempo-vida">
+              <option value="scoped">Scoped · por escopo</option>
+              <option value="transient">Transient · por resolução</option>
+              <option value="singleton">Singleton · compartilhada</option>
+            </select>
+          </div>
+          <div class="scope-grid">
+            <div>
+              <span>REQUISIÇÃO A / ESCOPO A</span>
+              <div class="instance-pair">
+                <div>1ª resolução<strong id="instancia-a1">A1</strong></div>
+                <div>2ª resolução<strong id="instancia-a2">A1</strong></div>
+              </div>
+            </div>
+            <div>
+              <span>REQUISIÇÃO B / ESCOPO B</span>
+              <div class="instance-pair single">
+                <div>1ª resolução<strong id="instancia-b1">B1</strong></div>
+              </div>
+            </div>
+          </div>
+          <p id="tempo-explicacao" aria-live="polite"></p>
+          <small
+            >Comparação conceitual de registros. O projeto usa Scoped para o
+            repositório e os serviços do Mediator; AddDbContext também usa
+            Scoped por padrão. O simulador não altera essa configuração. Um
+            singleton não deve capturar nosso DbContext scoped.</small
+          >
+        </div>
+        <h3>Onde SOLID aparece?</h3>
+        <div class="table-wrap">
+          <table>
+            <caption>
+              Aplicações dos princípios no contexto deste laboratório
+            </caption>
+            <thead>
+              <tr>
+                <th>Princípio</th>
+                <th>Ideia</th>
+                <th>Exemplo ou critério</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>S · responsabilidade única</td>
+                <td>Mudanças por motivos distintos ficam separadas.</td>
+                <td>
+                  Email valida seu valor; repositório persiste; API representa
+                  HTTP.
+                </td>
+              </tr>
+              <tr>
+                <td>O · aberto/fechado</td>
+                <td>Permitir extensões por pontos estáveis.</td>
+                <td>
+                  Outra implementação do repositório pode atender o contrato sem
+                  reescrever o handler.
+                </td>
+              </tr>
+              <tr>
+                <td>L · substituição</td>
+                <td>Uma implementação precisa honrar o contrato.</td>
+                <td>
+                  Um repositório em memória deve manter os mesmos significados
+                  para lista vazia e ID inexistente.
+                </td>
+              </tr>
+              <tr>
+                <td>I · segregação de interfaces</td>
+                <td>
+                  Contratos devem servir às necessidades dos consumidores.
+                </td>
+                <td>
+                  Nosso contrato reúne somente o CRUD de Pessoa; separar leitura
+                  e escrita seria avaliado se surgisse necessidade.
+                </td>
+              </tr>
+              <tr>
+                <td>D · inversão</td>
+                <td>Detalhes dependem de abstrações do núcleo.</td>
+                <td>
+                  UseCases e PessoaRepositorio dependem de IPessoaRepositorio no
+                  Core.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <nav class="chapter-pager" aria-label="Navegação entre capítulos">
+        <a href="mediator.html"
+          ><small>← ANTERIOR</small><strong>UseCases e Mediator</strong></a
+        ><a class="next-chapter" href="contratos.html"
+          ><small>PRÓXIMO →</small><strong>Request, DTO e Response</strong></a
+        >
+      </nav>
+      <footer>
+        <span class="brand-mini">p.</span>
+        <p>
+          Laboratório Pessoa <span>·</span> Aprender o porquê. Acompanhar o
+          como.
+        </p>
+        <a href="index.html">Voltar ao início ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>

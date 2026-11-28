@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Nome e Email: guia didático do cadastro de Pessoa em .NET."
+    />
+    <title>Nome e Email · Laboratório Pessoa</title>
+    <script src="assets/tema.js"></script>
+    <link rel="stylesheet" href="assets/documentacao.css" />
+    <link rel="stylesheet" href="assets/simulador.css" />
+    <link rel="stylesheet" href="assets/tema.css" />
+    <script src="assets/documentacao.js" defer></script>
+  </head>
+  <body class="document-page">
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <aside class="sidebar" aria-label="Navegação do guia">
+      <a class="brand" href="index.html"
+        ><span class="brand-icon" aria-hidden="true">p<span>.</span></span
+        ><span
+          >Laboratório Pessoa<small>CÓDIGO ABERTO, IDEIAS CLARAS</small></span
+        ></a
+      >
+      <p class="nav-caption">GUIA DE ESTUDO</p>
+      <nav>
+        <a href="index.html"><span>01</span> Visão geral</a>
+        <a href="simulador.html"
+          ><span>02</span> Explore a requisição
+          <i class="live-dot" aria-hidden="true"></i
+        ></a>
+        <a href="arquitetura.html"><span>03</span> Clean Architecture</a>
+        <a href="dominio.html"><span>04</span> Domínio e DDD</a>
+        <a class="active" aria-current="page" href="value-objects.html"
+          ><span>05</span> Nome e Email</a
+        >
+        <a href="mediator.html"><span>06</span> UseCases e Mediator</a>
+        <a href="dependencias.html"><span>07</span> Injeção e inversão</a>
+        <a href="contratos.html"><span>08</span> Request, DTO, Response</a>
+        <a href="persistencia.html"><span>09</span> Banco e eventos</a>
+        <a href="pratica.html"><span>10</span> Execute e depure</a>
+        <a href="referencias.html"><span>11</span> Referências e limites</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot" aria-hidden="true"></span> Funciona offline
+        <p>HTML, CSS e JavaScript.<br />O código do projeto é o exemplo.</p>
+      </div>
+      <a class="back-link" href="../README.md">↗ README da solução</a>
+    </aside>
+    <main id="conteudo">
+      <header class="topbar">
+        <span>LABORATÓRIO PESSOA / NOME E EMAIL</span>
+        <div class="topbar-actions">
+          <a href="simulador.html">Abrir simulador ↗</a
+          ><button
+            class="theme-toggle"
+            id="alternar-tema"
+            type="button"
+            aria-label="Ativar tema noturno"
+          >
+            <span data-tema-icone aria-hidden="true">☾</span
+            ><span data-tema-texto>Noturno</span>
+          </button>
+        </div>
+      </header>
+      <section id="value-objects" class="chapter" aria-labelledby="vo-titulo">
+        <span class="section-number">05 / ATRIBUTOS COM SIGNIFICADO</span>
+        <h1 id="vo-titulo">Um Email é mais que uma string.</h1>
+        <p class="section-intro">
+          Um Value Object representa um conceito pelo seu valor, reúne suas
+          regras e não possui identidade própria. Nome e Email são records
+          imutáveis com construtores privados.
+        </p>
+        <div class="value-journey">
+          <div>
+            <small>ENTRADA EXTERNA</small><code>" Ana "</code
+            ><span>string recebida no Request</span>
+          </div>
+          <b aria-hidden="true">→</b>
+          <div>
+            <small>FÁBRICA DO DOMÍNIO</small><code>Nome.Criar(valor)</code
+            ><span>verifica e remove espaços nas pontas</span>
+          </div>
+          <b aria-hidden="true">→</b>
+          <div>
+            <small>OBJETO VÁLIDO</small><code>Nome { Valor = "Ana" }</code
+            ><span>imutável, com igualdade por valor</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>
+              Comportamentos atuais das fábricas
+            </caption>
+            <thead>
+              <tr>
+                <th>Entrada</th>
+                <th>Resultado</th>
+                <th>Responsável</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Nome: <code>" Ana "</code></td>
+                <td>Nome com valor <code>"Ana"</code></td>
+                <td>Core / Nome.Criar</td>
+              </tr>
+              <tr>
+                <td>Nome: <code>" "</code></td>
+                <td>ValorInvalidoException</td>
+                <td>Core / Nome.Criar</td>
+              </tr>
+              <tr>
+                <td>Email: <code>"ana@example.com"</code></td>
+                <td>Objeto Email válido</td>
+                <td>Core / Email.Criar</td>
+              </tr>
+              <tr>
+                <td>Email: <code>"email-invalido"</code></td>
+                <td>ValorInvalidoException</td>
+                <td>Core / Email.Criar</td>
+              </tr>
+              <tr>
+                <td>Campo ausente ou <code>null</code></td>
+                <td>O UseCase mantém o atributo nulo</td>
+                <td>UseCases / conversão de entrada</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="two-columns">
+          <article class="card">
+            <h3>Igualdade por valor</h3>
+            <p>
+              Duas chamadas a <code>Nome.Criar("Ana")</code> geram instâncias
+              distintas que se comparam como iguais. Não é necessário um ID para
+              representar o nome.
+            </p>
+            <pre
+              class="inline-code"
+            ><code>Nome.Criar("Ana") == Nome.Criar(" Ana ")
+// true, após a normalização</code></pre>
+          </article>
+          <article class="card">
+            <h3>Imutabilidade</h3>
+            <p>
+              <code>Valor</code> só possui leitura. Para mudar o nome da pessoa,
+              criamos outro Nome e o entregamos ao agregado. Um evento antigo
+              continua guardando o objeto com o valor anterior.
+            </p>
+          </article>
+        </div>
+        <p>
+          A validação de Email verifica a representação aceita pelo código; não
+          consulta DNS e não comprova que a caixa postal existe. Maiúsculas e
+          minúsculas são preservadas.
+        </p>
+        <a
+          class="inline-link"
+          href="simulador.html?operacao=criar&amp;cenario=invalido"
+          data-exemplo="criar:invalido"
+          >Ver uma falha de Email percorrendo as camadas →</a
+        >
+      </section>
+      <nav class="chapter-pager" aria-label="Navegação entre capítulos">
+        <a href="dominio.html"
+          ><small>← ANTERIOR</small><strong>Domínio e DDD</strong></a
+        ><a class="next-chapter" href="mediator.html"
+          ><small>PRÓXIMO →</small><strong>UseCases e Mediator</strong></a
+        >
+      </nav>
+      <footer>
+        <span class="brand-mini">p.</span>
+        <p>
+          Laboratório Pessoa <span>·</span> Aprender o porquê. Acompanhar o
+          como.
+        </p>
+        <a href="index.html">Voltar ao início ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>

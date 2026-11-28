@@ -2,6 +2,29 @@
 
 API ASP.NET Core (.NET 10), Entity Framework Core e SQLite, focada em **criar, buscar, alterar e remover pessoas**. A listagem complementa a busca.
 
+## Guia visual e interativo
+
+Abra [docs/index.html](docs/index.html) no navegador. Cada capítulo tem sua própria página HTML, acessível pelo menu lateral e pelos links de anterior/próximo. O guia funciona offline, sem instalar dependências e sem iniciar a API; mantenha a pasta `docs` inteira.
+
+- No [simulador animado](docs/simulador.html), escolha **Criar, Listar, Buscar por ID, Alterar ou Remover** e um cenário (sucesso, ausência, dados inválidos, lista vazia ou valores iguais, conforme a operação).
+- Use **Iniciar, Pausar, Continuar, Reiniciar**, velocidade e avanço/retorno manual. O pacote percorre os componentes de API, Mediator, UseCases, Core, Infrastructure e SQLite, incluindo os caminhos de volta até a resposta HTTP.
+- Ative **Ver código da etapa** para acompanhar o arquivo, a linha destacada e o breakpoint junto do diagrama. Clique em um componente ou na linha do tempo para inspecionar sua participação. Entrada, saída e explicação acompanham a mesma etapa.
+- Explore os diagramas de dependências e execução, os tempos de vida da injeção de dependência e os capítulos de Clean Architecture, DDD, SOLID, Mediator, contratos, persistência e testes.
+
+O simulador usa exemplos fixos: não chama a API, não executa C# e não altera o banco. Os passos de EF e SQLite são uma decomposição didática; o SQL exibido é ilustrativo. Para a execução real, siga o roteiro do Visual Studio e utilize o Swagger.
+
+Depois de alterar o código C#, atualize os trechos com:
+
+```powershell
+./scripts/atualizar-documentacao.ps1
+```
+
+O script gera `docs/assets/codigo.js` a partir dos arquivos C# das quatro camadas, excluindo migrações e saídas de build. Mudanças de comportamento exigem revisar também os roteiros em `docs/assets/fluxos.js` e o texto do guia. Os números de linha refletem essa cópia.
+
+Páginas: `index.html`, `simulador.html`, `arquitetura.html`, `dominio.html`, `value-objects.html`, `mediator.html`, `dependencias.html`, `contratos.html`, `persistencia.html`, `pratica.html` e `referencias.html`.
+
+Os arquivos compartilhados ficam em `docs/assets`: `documentacao.css` e `documentacao.js` cuidam do guia; `simulador.css`, `simulador.js` e `diagrama.js` cuidam da representação visual e do relógio de execução. `fluxos.js` descreve os cenários, e `codigo.js` contém a cópia gerada das fontes. Pausar preserva a posição do pacote; mudar de operação/cenário reinicia a execução. A preferência do sistema por redução de movimento elimina o deslocamento animado.
+
 ## Executar
 
 Requisitos: SDK .NET 10.0.401 e PowerShell 7 para os scripts. Na raiz do projeto:

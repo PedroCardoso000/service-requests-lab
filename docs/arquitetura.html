@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Clean Architecture: guia didático do cadastro de Pessoa em .NET."
+    />
+    <title>Clean Architecture · Laboratório Pessoa</title>
+    <script src="assets/tema.js"></script>
+    <link rel="stylesheet" href="assets/documentacao.css" />
+    <link rel="stylesheet" href="assets/simulador.css" />
+    <link rel="stylesheet" href="assets/tema.css" />
+    <script src="assets/documentacao.js" defer></script>
+  </head>
+  <body class="document-page">
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <aside class="sidebar" aria-label="Navegação do guia">
+      <a class="brand" href="index.html"
+        ><span class="brand-icon" aria-hidden="true">p<span>.</span></span
+        ><span
+          >Laboratório Pessoa<small>CÓDIGO ABERTO, IDEIAS CLARAS</small></span
+        ></a
+      >
+      <p class="nav-caption">GUIA DE ESTUDO</p>
+      <nav>
+        <a href="index.html"><span>01</span> Visão geral</a>
+        <a href="simulador.html"
+          ><span>02</span> Explore a requisição
+          <i class="live-dot" aria-hidden="true"></i
+        ></a>
+        <a class="active" aria-current="page" href="arquitetura.html"
+          ><span>03</span> Clean Architecture</a
+        >
+        <a href="dominio.html"><span>04</span> Domínio e DDD</a>
+        <a href="value-objects.html"><span>05</span> Nome e Email</a>
+        <a href="mediator.html"><span>06</span> UseCases e Mediator</a>
+        <a href="dependencias.html"><span>07</span> Injeção e inversão</a>
+        <a href="contratos.html"><span>08</span> Request, DTO, Response</a>
+        <a href="persistencia.html"><span>09</span> Banco e eventos</a>
+        <a href="pratica.html"><span>10</span> Execute e depure</a>
+        <a href="referencias.html"><span>11</span> Referências e limites</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot" aria-hidden="true"></span> Funciona offline
+        <p>HTML, CSS e JavaScript.<br />O código do projeto é o exemplo.</p>
+      </div>
+      <a class="back-link" href="../README.md">↗ README da solução</a>
+    </aside>
+    <main id="conteudo">
+      <header class="topbar">
+        <span>LABORATÓRIO PESSOA / CLEAN ARCHITECTURE</span>
+        <div class="topbar-actions">
+          <a href="simulador.html">Abrir simulador ↗</a
+          ><button
+            class="theme-toggle"
+            id="alternar-tema"
+            type="button"
+            aria-label="Ativar tema noturno"
+          >
+            <span data-tema-icone aria-hidden="true">☾</span
+            ><span data-tema-texto>Noturno</span>
+          </button>
+        </div>
+      </header>
+      <section id="arquitetura" class="chapter" aria-labelledby="arq-titulo">
+        <span class="section-number"
+          >03 / CADA RESPONSABILIDADE NO SEU LUGAR</span
+        >
+        <h1 id="arq-titulo">Clean Architecture sem mistério.</h1>
+        <p class="section-intro">
+          Uma camada pode usar outra sem ser dona das suas regras. O núcleo
+          define o negócio; as ferramentas ao redor se adaptam a ele.
+        </p>
+        <div class="segmented" role="group" aria-label="Tipo de diagrama">
+          <button
+            type="button"
+            data-diagrama="dependencias"
+            aria-pressed="true"
+          >
+            Dependências do código</button
+          ><button type="button" data-diagrama="execucao" aria-pressed="false">
+            Execução de uma consulta
+          </button>
+        </div>
+        <div class="architecture-diagram" id="diagrama-dependencias">
+          <svg
+            viewBox="0 0 760 300"
+            role="img"
+            aria-labelledby="diagrama-titulo diagrama-desc"
+          >
+            <title id="diagrama-titulo">
+              Dependências entre os quatro projetos
+            </title>
+            <desc id="diagrama-desc">
+              API referencia UseCases, Infrastructure e Core. UseCases e
+              Infrastructure referenciam Core. Core não referencia os outros
+              projetos.
+            </desc>
+            <defs>
+              <marker
+                id="seta"
+                markerWidth="8"
+                markerHeight="8"
+                refX="7"
+                refY="4"
+                orient="auto"
+              >
+                <path d="M0,0 L8,4 L0,8 Z" fill="#7c9396" />
+              </marker>
+            </defs>
+            <g
+              fill="none"
+              stroke="#7c9396"
+              stroke-width="1.5"
+              marker-end="url(#seta)"
+            >
+              <path d="M176 133 L295 62" />
+              <path d="M176 166 L295 238" />
+              <path d="M176 150 L580 150" />
+              <path d="M455 62 L580 133" />
+              <path d="M455 238 L580 166" />
+            </g>
+            <g class="svg-api">
+              <rect x="20" y="118" width="156" height="64" rx="12" />
+              <text x="98" y="146">API</text>
+              <text class="svg-sub" x="98" y="165">compõe a aplicação</text>
+            </g>
+            <g class="svg-usecase">
+              <rect x="295" y="30" width="160" height="64" rx="12" />
+              <text x="375" y="58">UseCases</text>
+              <text class="svg-sub" x="375" y="77">
+                coordena os casos de uso
+              </text>
+            </g>
+            <g class="svg-infra">
+              <rect x="295" y="206" width="160" height="64" rx="12" />
+              <text x="375" y="234">Infrastructure</text>
+              <text class="svg-sub" x="375" y="253">
+                implementa os contratos
+              </text>
+            </g>
+            <g class="svg-core">
+              <rect x="580" y="118" width="160" height="64" rx="12" />
+              <text x="660" y="146">Core</text>
+              <text class="svg-sub" x="660" y="165">regras e abstrações</text>
+            </g>
+            <text x="375" y="140" class="svg-caption">
+              referência direta da API ao Core
+            </text>
+          </svg>
+          <p class="diagram-caption">
+            Setas = referências entre projetos. A API conhece a Infra para
+            conectar as implementações na inicialização. UseCases conhece apenas
+            o Core.
+          </p>
+        </div>
+        <div class="architecture-diagram" id="diagrama-execucao" hidden>
+          <div class="runtime-flow">
+            <span>API</span><b>→</b><span>Mediator</span><b>→</b
+            ><span>UseCases</span><b>→</b><span>Repositório</span><b>→</b
+            ><span>SQLite</span>
+          </div>
+          <div class="return-flow">
+            ← O resultado retorna para quem aguardava a chamada.
+          </div>
+          <p class="diagram-caption">
+            Setas = chamadas em execução. O caso de uso chama a implementação
+            pelo contrato <code>IPessoaRepositorio</code>. Na leitura, o EF
+            também reconstrói Pessoa, Nome e Email.
+          </p>
+        </div>
+        <div
+          class="layer-buttons"
+          role="group"
+          aria-label="Inspecione uma camada"
+        >
+          <button type="button" data-camada="api" aria-pressed="true">
+            API</button
+          ><button type="button" data-camada="usecases" aria-pressed="false">
+            UseCases</button
+          ><button type="button" data-camada="core" aria-pressed="false">
+            Core</button
+          ><button type="button" data-camada="infra" aria-pressed="false">
+            Infrastructure
+          </button>
+        </div>
+        <article
+          id="camada-detalhe"
+          class="layer-explanation"
+          aria-live="polite"
+        ></article>
+        <div class="two-columns">
+          <article class="card">
+            <span class="card-label">PRINCÍPIO</span>
+            <h3>Independência do domínio</h3>
+            <p>
+              Pessoa não conhece HTTP, EF, SQLite ou Mediator. Podemos trocar a
+              forma de armazenar os dados sem colocar instruções SQL dentro do
+              agregado.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-label">ESCOLHA DESTE PROJETO</span>
+            <h3>Quatro projetos separados</h3>
+            <p>
+              A separação torna as referências visíveis e verificáveis pelo
+              compilador. Ela apoia a organização; pastas e projetos, sozinhos,
+              não garantem boas responsabilidades.
+            </p>
+          </article>
+        </div>
+      </section>
+      <nav class="chapter-pager" aria-label="Navegação entre capítulos">
+        <a href="simulador.html"
+          ><small>← ANTERIOR</small><strong>Simulador de requisições</strong></a
+        ><a class="next-chapter" href="dominio.html"
+          ><small>PRÓXIMO →</small><strong>Domínio e DDD</strong></a
+        >
+      </nav>
+      <footer>
+        <span class="brand-mini">p.</span>
+        <p>
+          Laboratório Pessoa <span>·</span> Aprender o porquê. Acompanhar o
+          como.
+        </p>
+        <a href="index.html">Voltar ao início ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>
