@@ -2,8 +2,11 @@
   "profiles": {
     "http": {
       "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Database__ApplyMigrations": "true"
       },
       "dotnetRunMessages": true,
       "applicationUrl": "http://localhost:5080"

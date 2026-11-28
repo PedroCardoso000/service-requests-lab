@@ -1,9 +1,13 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/ServiceRequests.Core/ServiceRequests.Core.csproj" />
+    <Project Path="src/ServiceRequests.UseCases/ServiceRequests.UseCases.csproj" />
+    <Project Path="src/ServiceRequests.Infrastructure/ServiceRequests.Infrastructure.csproj" />
     <Project Path="src/ServiceRequests.Api/ServiceRequests.Api.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/ServiceRequests.Tests/ServiceRequests.Tests.csproj" />
+    <Project Path="tests/ServiceRequests.UnitTests/ServiceRequests.UnitTests.csproj" />
+    <Project Path="tests/ServiceRequests.IntegrationTests/ServiceRequests.IntegrationTests.csproj" />
   </Folder>
   <Project Path="docker-compose.dcproj">
     <Build />

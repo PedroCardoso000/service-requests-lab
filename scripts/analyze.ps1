@@ -9,9 +9,11 @@ try {
     if (!$token) { throw 'Execute initialize-sonar.ps1 na instância local ou defina SONAR_TOKEN.' }
     dotnet tool restore
     if ($LASTEXITCODE -ne 0) { throw 'Falha ao restaurar ferramentas.' }
-    dotnet sonarscanner begin /k:service-requests-lab "/d:sonar.host.url=$SonarUrl" "/d:sonar.token=$token" /d:sonar.scanner.scanAll=false /d:sonar.cs.opencover.reportsPaths=artifacts/coverage/coverage.opencover.xml /d:sonar.cs.vstest.reportsPaths=artifacts/test-results/*.trx '/d:sonar.exclusions=**/Data/Migrations/**' /d:sonar.qualitygate.wait=true
+    dotnet sonarscanner begin /k:service-requests-lab "/d:sonar.host.url=$SonarUrl" "/d:sonar.token=$token" /d:sonar.scanner.scanAll=false /d:sonar.cs.opencover.reportsPaths=artifacts/coverage/ServiceRequests.*/coverage.opencover.xml /d:sonar.cs.vstest.reportsPaths=artifacts/test-results/ServiceRequests.*.trx '/d:sonar.exclusions=**/Persistencia/Migracoes/**' /d:sonar.qualitygate.wait=true
     if ($LASTEXITCODE -ne 0) { throw 'Falha ao iniciar scanner.' }
-    dotnet build tests/ServiceRequests.Tests/ServiceRequests.Tests.csproj --no-incremental
+    dotnet build tests/ServiceRequests.UnitTests/ServiceRequests.UnitTests.csproj --no-incremental
+    if ($LASTEXITCODE -ne 0) { throw 'Falha na compilação dos testes unitários.' }
+    dotnet build tests/ServiceRequests.IntegrationTests/ServiceRequests.IntegrationTests.csproj --no-incremental
     if ($LASTEXITCODE -ne 0) { throw 'Falha na compilação durante análise.' }
     & ./scripts/test.ps1 -Coverage
     dotnet sonarscanner end "/d:sonar.token=$token"

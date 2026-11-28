@@ -2,8 +2,9 @@
 
 # This stage is used when running from VS in fast mode (Default for Debug configuration)
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
-USER $APP_UID
 WORKDIR /app
+RUN mkdir -p /app/data && chown "$APP_UID" /app/data
+USER $APP_UID
 EXPOSE 8080
 
 
@@ -12,6 +13,9 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["src/ServiceRequests.Api/ServiceRequests.Api.csproj", "src/ServiceRequests.Api/"]
+COPY ["src/ServiceRequests.Core/ServiceRequests.Core.csproj", "src/ServiceRequests.Core/"]
+COPY ["src/ServiceRequests.UseCases/ServiceRequests.UseCases.csproj", "src/ServiceRequests.UseCases/"]
+COPY ["src/ServiceRequests.Infrastructure/ServiceRequests.Infrastructure.csproj", "src/ServiceRequests.Infrastructure/"]
 RUN dotnet restore "./src/ServiceRequests.Api/ServiceRequests.Api.csproj"
 COPY . .
 WORKDIR "/src/src/ServiceRequests.Api"

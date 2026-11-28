@@ -1,21 +1,22 @@
-using System.Text.Json.Serialization;
-using Microsoft.Data.Sqlite;
-using Microsoft.EntityFrameworkCore;
-using ServiceRequests.Api.Data;
 using ServiceRequests.Api.Endpoints;
+using ServiceRequests.Api.Configuracoes;
 
-var builder = WebApplication.CreateBuilder(args);
-builder.Services.ConfigureHttpJsonOptions(options =>
-    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)));
+var construtor = WebApplication.CreateBuilder(args);
+construtor.Services.ConfigurarHttp();
+construtor.Services.ConfigurarSwagger();
 
-// Caminho estável, relativo ao projeto, independentemente do diretório do terminal.
-var databasePath = builder.Configuration["Database:Path"] ?? "data/requests.db";
-databasePath = Path.GetFullPath(databasePath, builder.Environment.ContentRootPath);
-Directory.CreateDirectory(Path.GetDirectoryName(databasePath)!);
-var connection = new SqliteConnectionStringBuilder { DataSource = databasePath }.ToString();
-builder.Services.AddDbContext<RequestsDbContext>(options => options.UseSqlite(connection));
+construtor.ConfigurarBancoDeDados();
+construtor.Services.ConfigurarMediator();
 
-var app = builder.Build();
-app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
-app.MapRequests();
-await app.RunAsync();
+var aplicacao = construtor.Build();
+await aplicacao.InicializarBancoDeDadosAsync();
+if (aplicacao.Configuration.GetValue<bool>("Database:MigrateOnly"))
+{
+    return;
+}
+aplicacao.UseExceptionHandler();
+aplicacao.UseStatusCodePages();
+aplicacao.UsarSwagger();
+aplicacao.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+aplicacao.MapearEndpoints();
+await aplicacao.RunAsync();

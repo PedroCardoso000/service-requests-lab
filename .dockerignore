@@ -23,6 +23,14 @@
 **/values.dev.yaml
 LICENSE
 README.md
+**/.env.*
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.db-journal
+.local
+.sonarqube
+artifacts
 !**/.gitignore
 !.git/HEAD
 !.git/config

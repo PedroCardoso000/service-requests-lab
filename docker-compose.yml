@@ -4,3 +4,8 @@ services:
     build:
       context: .
       dockerfile: src/ServiceRequests.Api/Dockerfile
+    volumes:
+      - people-data:/app/data
+
+volumes:
+  people-data:
