@@ -136,6 +136,20 @@ public class PessoaHandlersTests
         Assert.Null(await buscar.Handle(new BuscarPessoaQuery(Guid.NewGuid()), CancellationToken.None));
     }
 
+    [Fact]
+    public async Task ListarPessoaSemNome_DevePreservarNomeNuloNoResumo()
+    {
+        var pessoa = Pessoa.Criar(null, Email.Criar("ana@example.com"));
+        var repositorio = new RepositorioDeTeste { PessoaEncontrada = pessoa };
+        var handler = new ListarPessoasQueryHandler(repositorio);
+
+        var resumos = await handler.Handle(new ListarPessoasQuery(), CancellationToken.None);
+
+        var resumo = Assert.Single(resumos);
+        Assert.Equal(pessoa.Id, resumo.Id);
+        Assert.Null(resumo.Nome);
+    }
+
     // Fornece resultados controlados e registra solicitações; não simula um banco completo.
     private sealed class RepositorioDeTeste : IPessoaRepositorio
     {
